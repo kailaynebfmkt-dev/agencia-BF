@@ -199,6 +199,31 @@ function revelar() {
   });
 }
 
+/* envolve cada palavra dos títulos para entrarem uma a uma; só os que ainda estão fora da tela */
+function titulos() {
+  if (reduz || !temObs) return;
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('main h2').forEach((h) => {
+    if (h.getBoundingClientRect().top < innerHeight) return;
+    let i = 0;
+    const envolver = (no) => [...no.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) return envolver(n);
+      const partes = n.textContent.split(/(\s+)/).filter(Boolean).map((t) => {
+        if (!t.trim()) return ' ';
+        const s = el('span', { className: 'p', textContent: t });
+        s.style.setProperty('--i', i++);
+        return s;
+      });
+      n.replaceWith(...partes);
+    });
+    envolver(h);
+    h.classList.add('por-palavra');
+    obs.observe(h);
+  });
+}
+
 function parallax() {
   if (reduz) return;
   const alvos = $$('[data-parallax]');
@@ -334,6 +359,7 @@ formatos();
 formulario();
 barraEBotao();
 revelar();
+titulos();
 contar();
 parallax();
 inclinacao();

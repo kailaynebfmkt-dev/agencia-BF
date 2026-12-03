@@ -86,7 +86,7 @@ h3 { font-size: 1.6rem; }
 .faixa-baixo::after { top: 0; }
 @keyframes abre { from { transform: scaleY(7); } }
 .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: min(1240px, 100%); justify-items: center; }
-.hero-foto { filter: drop-shadow(0 0 30px rgba(154, 123, 194, .45)); animation: surge .9s ease backwards; }
+.hero-foto { filter: drop-shadow(0 0 30px rgba(154, 123, 194, .45)); }
 .hero-foto img { width: auto; height: auto; max-height: 30vh; max-height: 30svh; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 .hero-texto { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 760px; }
 @media (max-width: 899px) and (max-height: 700px) {
@@ -103,8 +103,15 @@ h3 { font-size: 1.6rem; }
   .hero-foto img { max-height: 72vh; max-height: 72svh; }
   .hero-texto { align-items: flex-start; text-align: left; gap: 24px; }
 }
-.palavra { display: inline-block; animation: palavra .8s var(--lento) backwards; animation-delay: calc(.2s + var(--i) * .055s); }
-@keyframes palavra { from { opacity: 0; filter: blur(10px); transform: translateY(.18em); } }
+.palavra { display: inline-block; animation: palavra .9s var(--lento) backwards; animation-delay: calc(.25s + var(--i) * .09s); }
+@keyframes palavra { from { opacity: 0; filter: blur(14px); transform: translateY(.45em); } }
+/* a foto surge do desfoque e depois flutua bem devagar */
+.hero-foto img { animation: foto-entra 1.6s .3s var(--lento) backwards, foto-flutua 7s 1.9s ease-in-out infinite; }
+@keyframes foto-entra { from { opacity: 0; filter: blur(16px); transform: translateY(48px) scale(.92); } }
+@keyframes foto-flutua { 50% { transform: translateY(-10px) scale(1.015); } }
+/* títulos das seções: palavra por palavra quando aparecem */
+.por-palavra .p { display: inline-block; transition: opacity .9s var(--lento), filter .9s var(--lento), transform .9s var(--lento); transition-delay: calc(var(--i) * .09s); }
+.por-palavra:not(.visto) .p { opacity: 0; filter: blur(12px); transform: translateY(.4em); }
 .entra { animation: surge .45s ease backwards; animation-delay: var(--d); }
 @keyframes surge { from { opacity: 0; transform: translateY(12px); } }
 .sub { max-width: 52ch; font-size: clamp(1rem, 1.6vw, 1.125rem); color: #DCD8D1; }
