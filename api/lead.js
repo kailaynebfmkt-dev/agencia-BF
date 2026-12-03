@@ -39,6 +39,60 @@ export function validar(b) {
   return { dados: d };
 }
 
+/* ---------- Aviso no WhatsApp (CallMeBot) ---------- */
+export function mensagemAviso(d, agora = new Date()) {
+  // uma linha só por campo, sem caracteres quebrados (que fariam o encodeURIComponent falhar)
+  const linha = (v, max = 120) => Array.from(String(v || '').toWellFormed().replace(/\s+/g, ' ').trim()).slice(0, max).join('') || '—';
+  // 11 dígitos = DDD + número (o DDD 55 existe no RS); só não duplica se já vier com o código do país
+  const fone = d.whatsapp.length > 11 && d.whatsapp.startsWith('55') ? d.whatsapp : `55${d.whatsapp}`;
+  const quando = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }).format(agora);
+  const montar = (mensagem) => [
+    '🎬 *Novo lead da Prévia!*',
+    '',
+    `👤 *Nome:* ${linha(d.nome)}`,
+    `🏢 *Empresa:* ${linha(d.empresa)}`,
+    `🧩 *Ramo:* ${linha(d.ramo)}`,
+    `📍 *Cidade:* ${linha(d.cidade)}`,
+    `🌐 *Já tem site:* ${linha(d.tem_site)}`,
+    `🎞️ *Formato:* ${linha(d.tipo_previa)}`,
+    `📸 *Fotos/vídeos:* ${linha(d.fotos_videos)}`,
+    `💰 *Investimento:* ${linha(d.investimento)}`,
+    `📷 *Instagram:* ${linha(d.instagram)}`,
+    `💬 *Mensagem:* ${mensagem}`,
+    '',
+    `👉 Chamar agora: https://wa.me/${fone}`,
+    `📊 Origem: ${linha(d.utm_source, 60)} / ${linha(d.utm_campaign, 100)}`,
+    `🕒 ${quando}`,
+  ].join('\n');
+
+  // máximo de 1.000 caracteres: quem encolhe é o campo "Mensagem"
+  const letras = Array.from(String(d.mensagem || '').toWellFormed().trim() || '—');
+  let texto = montar(letras.join(''));
+  while (texto.length > 1000 && letras.length > 1) {
+    letras.splice(-Math.min(letras.length - 1, texto.length - 999));
+    texto = montar(`${letras.join('')}…`);
+  }
+  return texto;
+}
+
+// Nunca lança erro: se o aviso falhar, o lead já está salvo e o visitante não percebe.
+async function avisarWhatsApp(d) {
+  const phone = process.env.CALLMEBOT_PHONE;
+  const apikey = process.env.CALLMEBOT_APIKEY;
+  if (!phone || !apikey) { console.warn('CallMeBot: CALLMEBOT_PHONE / CALLMEBOT_APIKEY não configuradas'); return; }
+  try {
+    const r = await fetch(
+      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(phone)}&apikey=${encodeURIComponent(apikey)}&text=${encodeURIComponent(mensagemAviso(d))}`,
+      { signal: AbortSignal.timeout(8000) },
+    );
+    const resposta = await r.text();
+    // o log não leva a URL nem a resposta: elas contêm a chave e os dados do lead
+    if (r.status !== 200 || !/queued/i.test(resposta)) console.error('CallMeBot não confirmou o envio. HTTP', r.status);
+  } catch (e) {
+    console.error('CallMeBot falhou:', e.name);
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
@@ -73,6 +127,7 @@ export default async function handler(req, res) {
     if ((await r.json()) === 'limite') {
       return res.status(429).json({ ok: false, erro: 'Recebemos vários envios seguidos. Tente mais tarde ou chame no WhatsApp (51) 99987-1257.' });
     }
+    await avisarWhatsApp(dados); // só depois de salvo; espera no máximo 8 s
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);
