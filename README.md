@@ -40,6 +40,9 @@ No projeto da Vercel: **Settings > Environment Variables** (marque *Production*)
 | `GREENAPI_ID_INSTANCE` | mesmo lugar, *idInstance* |
 | `GREENAPI_TOKEN` | mesmo lugar, *apiTokenInstance*. **Secreto** |
 | `AVISO_WHATSAPP` | opcional: quem recebe o aviso de lead (padrão `5551999871257`) |
+| `GA4_ID` | Google Analytics > Fluxo de dados (`G-...`) |
+| `GOOGLE_ADS_ID` | Google Ads > Metas > conversão > tag (`AW-...`) |
+| `GOOGLE_ADS_LEAD_LABEL` | rótulo da conversão de lead (o texto depois da `/`) |
 
 ### 5. Publicar
 O código está na branch `landing-leads`. **Só junte na `main` depois dos passos 1 a 4**, senão o formulário entra no ar sem gravar. Envie a branch para o GitHub, confira o endereço de teste que a Vercel gerar e então faça o merge. Mudou uma variável? Faça um **Redeploy**.
