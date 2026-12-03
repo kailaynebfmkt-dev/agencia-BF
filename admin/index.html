@@ -42,6 +42,8 @@
 
     <section id="sec-leads" aria-label="Leads">
       <ul class="contadores" id="contadores"></ul>
+      <details class="caixa-filtros" id="caixa-filtros">
+      <summary>Filtros, atualizar e exportar</summary>
       <form class="filtros" id="filtros">
         <label>Busca<input type="search" name="busca" placeholder="Nome ou empresa"></label>
         <label>Status<select name="status"><option value="">Todos</option></select></label>
@@ -54,13 +56,9 @@
         <button type="button" id="atualizar">Atualizar</button>
         <button type="button" id="exportar">Exportar CSV</button>
       </form>
-      <div class="tabela">
-        <table>
-          <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Ramo</th><th>Cidade</th><th>Formato da Prévia</th><th>Fotos/vídeos</th><th>Investimento</th><th>WhatsApp</th><th>Instagram</th><th>Origem (UTM)</th><th>Status</th></tr></thead>
-          <tbody id="linhas"></tbody>
-        </table>
-        <p class="vazio" id="vazio" hidden>Nenhum lead encontrado.</p>
-      </div>
+      </details>
+      <ul class="leads" id="linhas"></ul>
+      <p class="vazio" id="vazio" hidden>Nenhum lead encontrado.</p>
     </section>
 
     <section id="sec-usuarios" aria-label="Usuários" hidden>
@@ -83,7 +81,7 @@
   <dialog id="detalhe">
     <header><h2 id="d-titulo"></h2><button type="button" id="d-fechar">Fechar</button></header>
     <p class="d-status">Status <span id="d-status"></span></p>
-    <dl id="d-dados"></dl>
+    <div id="d-dados"></div>
     <h3>Anotações</h3>
     <form id="d-form">
       <textarea name="texto" rows="3" maxlength="4000" required placeholder="Escreva uma anotação" aria-label="Nova anotação"></textarea>

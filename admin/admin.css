@@ -51,3 +51,35 @@ dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 h3 { margin: 18px 0 8px; font-size: 15px; }
 #d-form { display: grid; gap: 8px; justify-items: start; }
 #d-form textarea { width: 100%; }
+
+/* ---------- cartões de lead ---------- */
+body { font-size: 15px; }
+.leads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.lead { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 20px; background: #16161A; border: 1px solid #2c2c36; border-radius: 10px; }
+.lead header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.lead header > div { min-width: 0; }
+.lead h2 { font-size: 26px; line-height: 1.15; overflow-wrap: anywhere; }
+.lead header p { margin: 4px 0 0; font-size: 16px; }
+.lead small, .contato small { display: block; font-size: 12px; color: #A8A299; }
+.contatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.contato { display: block; min-width: 0; padding: 10px 14px; border: 1px solid #9A7BC2; border-radius: 8px; background: rgba(85, 41, 129, .28); color: #F5F3EF; text-decoration: none; overflow-wrap: anywhere; }
+a.contato:hover { background: #552981; }
+.contato b { font-size: 16px; }
+.vazio-contato { border-color: #3a3a46; border-style: dashed; background: none; }
+.vazio-contato b { font-weight: 400; color: #A8A299; }
+.lead dl, #d-dados dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; margin: 0; }
+#d-dados section { margin-top: 20px; }
+#d-dados dl div, .lead dl div { min-width: 0; }
+dd { font-size: 15px; font-weight: 600; }
+.recado { margin: 0; padding: 12px 14px; border-left: 3px solid #9A7BC2; background: #0B0B0D; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver { margin-top: auto; }
+.caixa-filtros { margin-bottom: 14px; }
+.caixa-filtros summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
+@media (min-width: 700px) { .caixa-filtros summary { display: none; } }
+@media (max-width: 599px) {
+  .contadores { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .contadores li { padding: 6px 8px; }
+  .contadores li:nth-child(n+4):not(:nth-child(-n+3)) b { font-size: 18px; }
+  .contadores b { font-size: 18px; }
+  .contadores span { display: block; font-size: 10px; line-height: 1.3; }
+}

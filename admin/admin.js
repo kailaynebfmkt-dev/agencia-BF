@@ -42,9 +42,6 @@ function avisar(msg) {
   if (msg) a.scrollIntoView({ block: 'nearest' });
 }
 
-const linkWa = (n) => el('a', { href: `https://wa.me/55${n.replace(/\D/g, '')}`, target: '_blank', rel: 'noopener', textContent: telefone(n) });
-const linkIg = (u) => (u ? el('a', { href: `https://www.instagram.com/${encodeURIComponent(u)}/`, target: '_blank', rel: 'noopener', textContent: `@${u}` }) : '—');
-
 /* ---------- Leads ---------- */
 function seletorStatus(lead) {
   const s = el('select', { className: 'status', ariaLabel: `Status de ${lead.nome}` },
@@ -98,16 +95,45 @@ function desenhar() {
     ...[...cidades].sort((a, b) => a[0].localeCompare(b[0])).map(([value, textContent]) => el('option', { value, textContent })));
   campoCidade.value = cidades.has(escolhida) ? escolhida : '';
 
+  for (const [campo, coluna] of [['tipo', 'tipo_previa'], ['invest', 'investimento']]) {
+    const select = $(`#filtros [name="${campo}"]`);
+    const ja = new Set([...select.options].map((o) => o.value));
+    for (const v of new Set(leads.map((l) => l[coluna]))) if (v && !ja.has(v)) select.append(el('option', { value: v, textContent: v }));
+  }
+
   const lista = filtrados();
   $('#vazio').hidden = lista.length > 0;
-  $('#linhas').replaceChildren(...lista.map((l) => {
-    const nome = el('button', { type: 'button', className: 'link', textContent: l.nome });
-    const tr = el('tr', {}, ...[dataHora(l.criado_em), nome, l.empresa, l.ramo || '—', l.cidade, l.tipo_previa,
-      l.fotos_videos || '—', l.investimento || '—', linkWa(l.whatsapp), linkIg(l.instagram), origem(l), seletorStatus(l)]
-      .map((c) => el('td', {}, c)));
-    tr.addEventListener('click', (e) => { if (!e.target.closest('a, select')) abrir(l); });
-    return tr;
-  }));
+  $('#linhas').replaceChildren(...lista.map(cartao));
+}
+
+const dado = (rotulo, valor) => el('div', {}, el('dt', { textContent: rotulo }), el('dd', {}, valor || 'Não informado'));
+
+// botão grande de contato (WhatsApp ou Instagram)
+function contato(titulo, texto, href) {
+  if (!href) return el('span', { className: 'contato vazio-contato' }, el('small', { textContent: titulo }), el('b', { textContent: 'Não informado' }));
+  return el('a', { className: 'contato', href, target: '_blank', rel: 'noopener' }, el('small', { textContent: titulo }), el('b', { textContent: texto }));
+}
+const contatos = (l) => el('div', { className: 'contatos' },
+  contato('WhatsApp', telefone(l.whatsapp), `https://wa.me/55${l.whatsapp.replace(/\D/g, '')}`),
+  contato('Instagram da empresa', `@${l.instagram}`, l.instagram ? `https://www.instagram.com/${encodeURIComponent(l.instagram)}/` : ''));
+
+function cartao(l) {
+  const mais = el('button', { type: 'button', className: 'ver', textContent: 'Ver detalhes e anotações' });
+  mais.addEventListener('click', () => abrir(l));
+  return el('li', { className: 'lead' },
+    el('header', {},
+      el('div', {},
+        el('h2', { textContent: l.empresa }),
+        el('p', { textContent: `${l.nome} · ${l.cidade}` }),
+        el('small', { textContent: `Recebido em ${dataHora(l.criado_em)}` })),
+      seletorStatus(l)),
+    contatos(l),
+    el('dl', {},
+      dado('Formato da Prévia', l.tipo_previa), dado('Quer investir', l.investimento),
+      dado('Fotos e vídeos', l.fotos_videos), dado('Ramo', l.ramo),
+      dado('Já tem site?', l.tem_site), dado('Origem', origem(l))),
+    l.mensagem ? el('p', { className: 'recado', textContent: l.mensagem }) : null,
+    mais);
 }
 
 const COLUNAS = [
@@ -147,16 +173,18 @@ const carregarHistorico = (lead) => listaDoLead('lead_status_history', lead, '#d
 
 function abrir(l) {
   aberto = l;
-  $('#d-titulo').textContent = `${l.nome} · ${l.empresa}`;
+  $('#d-titulo').textContent = `${l.empresa} · ${l.nome}`;
   $('#d-status').replaceChildren(seletorStatus(l));
-  const campos = [
-    ['Recebido em', dataHora(l.criado_em)], ['WhatsApp', linkWa(l.whatsapp)], ['E-mail', l.email ? el('a', { href: `mailto:${l.email}`, textContent: l.email }) : '—'],
-    ['Instagram', linkIg(l.instagram)], ['Cidade', l.cidade], ['Ramo', l.ramo], ['Já tem site?', l.tem_site],
-    ['Formato da Prévia', l.tipo_previa], ['Fotos e vídeos', l.fotos_videos], ['Investimento', l.investimento], ['Mensagem', l.mensagem],
-    ['Autorizou contato', l.consentimento ? 'Sim' : 'Não'], ['utm_source', l.utm_source], ['utm_medium', l.utm_medium],
-    ['utm_campaign', l.utm_campaign], ['utm_content', l.utm_content], ['Página de entrada', l.url_origem], ['Veio de', l.referrer],
-  ];
-  $('#d-dados').replaceChildren(...campos.flatMap(([r, v]) => [el('dt', { textContent: r }), el('dd', {}, v || '—')]));
+  const bloco = (titulo, campos) => el('section', {}, el('h3', { textContent: titulo }),
+    el('dl', {}, ...campos.map(([r, v]) => dado(r, v))));
+  $('#d-dados').replaceChildren(
+    contatos(l),
+    bloco('Contato e empresa', [['Nome', l.nome], ['E-mail', l.email ? el('a', { href: `mailto:${l.email}`, textContent: l.email }) : ''],
+      ['Empresa', l.empresa], ['Ramo', l.ramo], ['Cidade', l.cidade], ['Já tem site?', l.tem_site]]),
+    bloco('O que pediu', [['Formato da Prévia', l.tipo_previa], ['Quer investir', l.investimento], ['Fotos e vídeos', l.fotos_videos],
+      ['Mensagem', l.mensagem], ['Autorizou contato', l.consentimento ? 'Sim' : 'Não'], ['Recebido em', dataHora(l.criado_em)]]),
+    bloco('De onde veio', [['utm_source', l.utm_source], ['utm_medium', l.utm_medium], ['utm_campaign', l.utm_campaign],
+      ['utm_content', l.utm_content], ['Página de entrada', l.url_origem], ['Veio de', l.referrer]]));
   $('#d-form').reset();
   for (const id of ['#d-notas', '#d-historico']) $(id).replaceChildren(el('li', { textContent: 'Carregando…' }));
   $('#detalhe').showModal();
@@ -273,6 +301,11 @@ async function iniciar() {
     mostrar(session);
   });
 
+  // no celular os filtros começam fechados; em tela larga ficam sempre abertos
+  const larga = matchMedia('(min-width: 700px)');
+  const ajustarFiltros = () => { $('#caixa-filtros').open = larga.matches; };
+  larga.addEventListener('change', ajustarFiltros);
+  ajustarFiltros();
   $('#sair').addEventListener('click', () => db.auth.signOut());
   document.querySelectorAll('[data-aba]').forEach((b) => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
   $('#atualizar').addEventListener('click', carregar);
