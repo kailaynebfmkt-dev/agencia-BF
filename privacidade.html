@@ -6,6 +6,23 @@
   <title>Política de privacidade | Agência BF</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1217794947579156');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <!-- Antes de anunciar: acrescentar razão social, CNPJ, e-mail de contato e prazo de guarda, e revisar. -->
@@ -26,6 +43,7 @@
 
   <h2>Cookies e medição de anúncios</h2>
   <p>Podemos usar o Pixel da Meta e as ferramentas do Google (Google Ads e Analytics), que gravam cookies ou identificadores no seu navegador para medir visitas e conversões. Você pode bloquear ou apagar cookies nas configurações do navegador.</p>
+  <p>Este site usa o Pixel da Meta para medir o desempenho dos nossos anúncios no Facebook e no Instagram. Ele registra a visita às páginas, a chegada ao formulário, o envio do pedido de Prévia (com o formato escolhido) e o clique no WhatsApp. Os eventos que configuramos não incluem seu nome, telefone ou e-mail.</p>
 
   <h2>Com quem os dados são compartilhados</h2>
   <p>Não vendemos seus dados. Eles passam pelos fornecedores que fazem o site funcionar: Vercel (hospedagem), Supabase (banco de dados), Meta e Google (medição de anúncios). Alguns desses serviços podem processar dados fora do Brasil.</p>
@@ -40,5 +58,10 @@
   <p>WhatsApp <a href="https://wa.me/5551999871257">(51) 99987-1257</a>.</p>
   <p>Última atualização: 3 de dezembro de 2026.</p>
 </main>
+<script>
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href^="https://wa.me/"]') && typeof fbq === 'function') { fbq('track', 'Contact'); }
+  });
+</script>
 </body>
 </html>

@@ -5,7 +5,6 @@ export default function handler(req, res) {
   res.status(200).json({
     supabaseUrl: e.SUPABASE_URL || '',
     supabaseAnonKey: e.SUPABASE_ANON_KEY || '',
-    metaPixelId: e.META_PIXEL_ID || '',
     ga4Id: e.GA4_ID || '',
     googleAdsId: e.GOOGLE_ADS_ID || '',
     googleAdsLeadLabel: e.GOOGLE_ADS_LEAD_LABEL || '',

@@ -36,7 +36,6 @@ No projeto da Vercel: **Settings > Environment Variables** (marque *Production*)
 | `SUPABASE_ANON_KEY` | Supabase > Project Settings > API Keys (`anon` ou *publishable*) |
 | `SUPABASE_SERVICE_ROLE_KEY` | mesma tela (`service_role` ou *secret*). **Secreta:** não coloque em nenhum arquivo do site |
 | `SITE_URL` | `https://agenciabfsites.vercel.app` |
-| `META_PIXEL_ID` | Meta > Gerenciador de Eventos > seu Pixel |
 | `GA4_ID` | Google Analytics > Fluxo de dados (`G-...`) |
 | `GOOGLE_ADS_ID` | Google Ads > Metas > conversão > tag (`AW-...`) |
 | `GOOGLE_ADS_LEAD_LABEL` | rótulo da conversão de lead (o texto depois da `/`) |
@@ -73,4 +72,5 @@ Imagens: foto em `img/`, telas dos sites em `assets/mockup/`, vídeo do topo em 
 ## Segurança e rastreamento
 - O visitante anônimo não lê nem grava direto no banco: o formulário passa por `/api/lead` (honeypot + 5 envios por hora por IP).
 - Painel: RLS exige perfil em `profiles`; gerenciar usuários só por `/api/users`, que exige Admin.
+- Pixel da Meta (ID fixo no `<head>` de `index.html` e `privacidade.html`): `PageView`, `ViewContent` ao chegar no formulário, `Lead` e `Contact`.
 - `Lead` no envio do formulário (no Google: `generate_lead` e a conversão do Ads) e `Contact` no clique em WhatsApp.

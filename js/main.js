@@ -27,11 +27,14 @@ function origem() {
   const atual = {
     utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
     utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '',
+    fbclid: q.get('fbclid') || '',
     url_origem: location.href, referrer: document.referrer || '',
   };
   try {
     const salvo = JSON.parse(sessionStorage.getItem('bf-origem'));
-    if (salvo && !q.get('utm_source')) return salvo;
+    // um novo clique em anúncio substitui a origem salva; sem parâmetros, mantém
+    const temCampanha = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].some((p) => q.get(p));
+    if (salvo && !temCampanha) return salvo;
     sessionStorage.setItem('bf-origem', JSON.stringify(atual));
   } catch {}
   return atual;
@@ -291,6 +294,17 @@ function barraEBotao() {
   obs.observe($('#previa'));
 }
 
+/* ---------- Pixel da Meta: chegou ao formulário (uma vez) ---------- */
+function viuFormulario() {
+  if (!temObs) return;
+  const obs = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    obs.disconnect();
+    if (typeof fbq === 'function') { fbq('track', 'ViewContent', { content_name: 'Formulario Previa' }); }
+  });
+  obs.observe($('#previa'));
+}
+
 /* ---------- Formulário ---------- */
 const mascara = (v) => {
   let d = v.replace(/\D/g, '');
@@ -333,7 +347,17 @@ function formulario() {
       });
       const corpo = await r.json().catch(() => ({}));
       if (!r.ok || !corpo.ok) throw new Error(corpo.erro || '');
-      if (!d.website) evento('Lead');
+      if (!d.website) {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', {
+            content_name: 'Previa gratuita',
+            content_category: d.tipo_previa,
+            value: 0,
+            currency: 'BRL',
+          });
+        }
+        evento('Lead'); // Google
+      }
       const msg = `Olá! Acabei de solicitar minha Prévia gratuita pelo site. Minha empresa é ${d.empresa.trim()}.`;
       $('#obrigado-wa').href = `https://wa.me/5551999871257?text=${encodeURIComponent(msg)}`;
       form.hidden = true;
@@ -351,12 +375,16 @@ function formulario() {
 
 /* ---------- Início ---------- */
 document.addEventListener('click', (e) => {
-  if (e.target.closest('a[href^="https://wa.me/"]')) evento('Contact');
+  if (e.target.closest('a[href^="https://wa.me/"]')) {
+    if (typeof fbq === 'function') { fbq('track', 'Contact'); }
+    evento('Contact'); // Google
+  }
 });
 prova();
 perguntas();
 formatos();
 formulario();
+viuFormulario();
 barraEBotao();
 revelar();
 titulos();
