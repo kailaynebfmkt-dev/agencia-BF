@@ -66,8 +66,7 @@ Hero em letterbox com vídeo e foto da equipe, a autoridade, números e depoimen
 Imagens: foto em `img/`, telas dos sites em `assets/mockup/`, vídeo do topo em `assets/hero-*.mp4`.
 
 ## Antes de anunciar
-- [ ] Preencher os `XX` e `[colchetes]` de `js/conteudo.js`
-- [ ] Exemplos de clínica e de imobiliária, e o do Site Essencial
+- [ ] Exemplos reais de clínica e de imobiliária
 - [ ] Conferir as autorizações de uso de imagem (foto e vídeos)
 - [ ] Completar e revisar `privacidade.html`
 
