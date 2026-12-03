@@ -10,15 +10,6 @@ export const contadores = [
   { numero: "+4.000", rotulo: "clientes atendidos" },
 ];
 
-// Logo (opcional): salve em img/clientes/ e informe o caminho, ex.: logo: "img/clientes/nome.webp"
-export const clientes = [
-  { nome: "[Cliente 1]", logo: "" },
-  { nome: "[Cliente 2]", logo: "" },
-  { nome: "[Cliente 3]", logo: "" },
-  { nome: "[Cliente 4]", logo: "" },
-  { nome: "[Cliente 5]", logo: "" },
-];
-
 // Prints de feedbacks reais. "texto" é o que o leitor de tela fala no lugar da imagem.
 // Para depoimento escrito, use { texto: "...", nome: "...", empresa: "..." } sem "print".
 export const depoimentos = [

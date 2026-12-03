@@ -1,4 +1,4 @@
-import { contadores, clientes, depoimentos, exemplos, faq } from './conteudo.js';
+import { contadores, depoimentos, exemplos, faq } from './conteudo.js';
 import { evento } from './rastreio.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -42,15 +42,6 @@ const dadosOrigem = origem();
 function prova() {
   $('#contadores').append(...contadores.map((c) => el('li', {},
     el('b', { textContent: c.numero }), el('span', { textContent: c.rotulo }))));
-
-  const item = (c, copia) => {
-    const li = el('li', copia ? { className: 'copia' } : {},
-      c.logo ? el('img', { src: c.logo, alt: copia ? '' : c.nome, loading: 'lazy' }) : el('span', { textContent: c.nome }));
-    if (copia) li.setAttribute('aria-hidden', 'true');
-    return li;
-  };
-  // a lista é duplicada para o carrossel dar a volta sem emenda
-  $('#clientes').append(...clientes.map((c) => item(c, false)), ...clientes.map((c) => item(c, true)));
 
   $('#depoimentos').append(...depoimentos.map((d) => el('figure', { className: d.print ? 'revelar print' : 'revelar' },
     d.print

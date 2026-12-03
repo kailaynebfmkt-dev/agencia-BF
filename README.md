@@ -54,11 +54,11 @@ O código está na branch `landing-leads`. **Só junte na `main` depois dos pass
 Copie `.env.example` para `.env`, preencha e rode `npm run dev` (http://localhost:8000).
 
 ## Página
-Hero com vídeo em letterbox, prova social, a agência, três formatos com mockups, roteiro, formulário, perguntas e cena final.
+Hero em letterbox com vídeo e foto da equipe, a autoridade, números e depoimentos, três formatos com mockups, roteiro, formulário, perguntas e cena final.
 
 | O quê | Arquivo |
 |---|---|
-| Contadores, clientes, depoimentos, perguntas e **exemplos dos formatos** | `js/conteudo.js` |
+| Contadores, depoimentos, perguntas e **exemplos dos formatos** | `js/conteudo.js` |
 | Textos das seções e formulário | `index.html` |
 | Opções do formulário | `index.html`, `api/lead.js` e `admin/admin.js` |
 | Status dos leads | `admin/admin.js` e o `check` em `supabase/schema.sql` |
