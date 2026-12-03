@@ -2,9 +2,9 @@
 import { createHmac } from 'node:crypto';
 
 const OPCOES = {
-  ramo: ['Restaurante/Gastronomia', 'Saúde/Estética', 'Imobiliária', 'Comércio/Loja', 'Construção/Indústria', 'Serviços', 'Outro'],
+  ramo: ['Clínica de estética', 'Clínica odontológica', 'Imobiliária', 'Arquitetura e interiores', 'Restaurante/Gastronomia', 'Comércio/Loja', 'Serviços', 'Outro'],
   tem_site: ['Sim', 'Não'],
-  tipo_previa: ['Site Essencial', 'Site Cinematográfico', 'Sistema/Aplicativo', 'Não sei, quero ajuda para escolher'],
+  tipo_previa: ['Site Essencial', 'Site Cinematográfico', 'Sistema Web', 'Quero ajuda para escolher'],
   fotos_videos: ['Sim', 'Não', 'Talvez'],
   investimento: ['Até R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei'],
 };
@@ -34,7 +34,7 @@ export function validar(b) {
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { erro: 'Confira o e-mail.' };
   if (!d.empresa) return { erro: 'Preencha o nome da empresa.' };
   if (!d.cidade) return { erro: 'Preencha a cidade.' };
-  if (!d.tipo_previa) return { erro: 'Escolha o tipo de Prévia.' };
+  if (!d.tipo_previa) return { erro: 'Escolha o formato da Prévia.' };
   if (b.consentimento !== true) return { erro: 'Marque a autorização de contato.' };
   return { dados: d };
 }

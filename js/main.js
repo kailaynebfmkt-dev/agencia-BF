@@ -1,9 +1,12 @@
-import { sites } from './data.js';
+import { contadores, clientes, depoimentos, exemplos, faq } from './conteudo.js';
 import { evento } from './rastreio.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const economia = navigator.connection?.saveData === true;
+const temObs = 'IntersectionObserver' in window;
 document.documentElement.classList.add('js');
 
 const el = (tag, props = {}, ...filhos) => {
@@ -11,10 +14,14 @@ const el = (tag, props = {}, ...filhos) => {
   n.append(...filhos.filter(Boolean));
   return n;
 };
-const externo = { target: '_blank', rel: 'noopener' };
+const video = (src, poster) => el('video', { src, poster: poster || '', muted: true, loop: true, playsInline: true, preload: 'none' });
+
+/* Vídeos só tocam enquanto estão na tela */
+const tocador = temObs ? new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+}), { threshold: 0.2 }) : null;
 
 /* ---------- Origem do visitante (UTM) ---------- */
-// Guarda a primeira entrada da visita, para não perder a campanha se a página recarregar.
 function origem() {
   const q = new URLSearchParams(location.search);
   const atual = {
@@ -31,48 +38,212 @@ function origem() {
 }
 const dadosOrigem = origem();
 
-/* ---------- Conteúdo ---------- */
-function montarConteudo() {
-  // Nível 2: sites reais. O vídeo de prévia só carrega com mouse em cima (computador).
-  const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  $('#vitrine').append(...sites.map((s) => {
-    const midia = el('span', { className: 'vitrine-midia' },
-      el('img', { src: s.imagem, alt: `Site ${s.nome}`, width: 800, height: 500, loading: 'lazy', decoding: 'async' }));
-    const a = el('a', { href: s.url, ...externo }, midia, el('b', { textContent: s.nome }), el('small', { textContent: s.tipo }));
-    if (temMouse && !reduce && s.video) {
-      let v;
-      a.addEventListener('pointerenter', () => {
-        v ||= midia.appendChild(el('video', { src: s.video, muted: true, loop: true, playsInline: true }));
-        v.hidden = false; v.play().catch(() => {});
-      });
-      a.addEventListener('pointerleave', () => { if (v) { v.pause(); v.hidden = true; } });
-    }
-    return el('li', {}, a);
+/* ---------- Conteúdo editável ---------- */
+function prova() {
+  $('#contadores').append(...contadores.map((c) => el('li', {},
+    el('b', { textContent: c.numero }), el('span', { textContent: c.rotulo }))));
+
+  const item = (c, copia) => {
+    const li = el('li', copia ? { className: 'copia' } : {},
+      c.logo ? el('img', { src: c.logo, alt: copia ? '' : c.nome, loading: 'lazy' }) : el('span', { textContent: c.nome }));
+    if (copia) li.setAttribute('aria-hidden', 'true');
+    return li;
+  };
+  // a lista é duplicada para o carrossel dar a volta sem emenda
+  $('#clientes').append(...clientes.map((c) => item(c, false)), ...clientes.map((c) => item(c, true)));
+
+  $('#depoimentos').append(...depoimentos.map((d) => el('figure', { className: 'revelar' },
+    el('blockquote', { textContent: `“${d.texto}”` }),
+    el('figcaption', { textContent: `${d.nome} · ${d.empresa}` }))));
+}
+
+/* contagem suave; valores com XX ficam como estão */
+function contar() {
+  if (reduz || !temObs) return;
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    obs.unobserve(e.target);
+    const final = e.target.textContent;
+    const m = final.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return;
+    const t0 = performance.now();
+    const passo = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 1600));
+      e.target.textContent = `${m[1]}${Math.round(m[2] * (1 - (1 - k) ** 3))}${m[3]}`;
+      if (k < 1) requestAnimationFrame(passo); else e.target.textContent = final;
+    };
+    requestAnimationFrame(passo);
+  }), { threshold: 0.6 });
+  $$('#contadores b').forEach((b) => obs.observe(b));
+}
+
+function perguntas() {
+  $('#faq-lista').append(...faq.map((f, i) => {
+    const resposta = el('div', { className: 'resposta', id: `r${i}` }, el('div', {}, el('p', { textContent: f.r })));
+    const botao = el('button', { type: 'button', textContent: f.p });
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-controls', `r${i}`);
+    const caixa = el('div', { className: 'pergunta' }, el('h3', {}, botao), resposta);
+    botao.addEventListener('click', () => {
+      const abre = !caixa.classList.contains('aberta');
+      caixa.classList.toggle('aberta', abre);
+      botao.setAttribute('aria-expanded', String(abre));
+    });
+    return caixa;
   }));
 }
 
-/* ---------- Rolagem ---------- */
-function rolagem() {
-  const nav = $('#nav');
-  const wa = $('.wa-float');
-  const naNav = () => nav.classList.toggle('is-solid', scrollY > 40);
-  naNav(); addEventListener('scroll', naNav, { passive: true });
-  if (!('IntersectionObserver' in window)) { wa.classList.add('is-visible'); return; }
+/* ---------- Os três formatos ---------- */
+const PRIORIDADE = { clinica: 0, imobiliaria: 1 };
 
-  // o botão flutuante some no hero e sobre o formulário (para não cobrir os campos)
+function formatos() {
+  $$('.formato').forEach((bloco) => {
+    const lista = [...(exemplos[bloco.dataset.formato] || [])]
+      .sort((a, b) => (PRIORIDADE[a.segmento] ?? 2) - (PRIORIDADE[b.segmento] ?? 2));
+    const note = $('.note-tela', bloco);
+    const fone = $('.fone', bloco);
+    const tela = $('.fone-tela', bloco);
+    const seletor = $('.seletor', bloco);
+    const abrir = $('.abrir-exemplo', bloco);
+
+    if (!lista.length) {
+      note.append(el('p', { className: 'vago', textContent: '[Exemplo de clínica ou imobiliária]' }));
+      fone.hidden = true;
+      return;
+    }
+
+    let perto = !temObs;
+    let atual = 0;
+    const mostrar = () => {
+      const ex = lista[atual];
+      // vídeo só quando o bloco está perto da tela e a pessoa aceita movimento
+      const toca = ex.video && !reduz && !economia && perto;
+      $$('video', note).forEach((v) => tocador?.unobserve(v));
+      const midia = toca
+        ? video(ex.video, ex.note)
+        : el('img', { src: ex.note, alt: `Exemplo: ${ex.nome}`, loading: 'lazy', decoding: 'async' });
+      if (toca) { midia.setAttribute('aria-label', `Exemplo: ${ex.nome}`); tocador?.observe(midia); }
+      note.replaceChildren(midia);
+      fone.hidden = !ex.celular;
+      if (ex.celular) tela.replaceChildren(el('img', { src: ex.celular, alt: '', loading: 'lazy', decoding: 'async' }));
+      abrir.hidden = !ex.url;
+      if (ex.url) abrir.href = ex.url;
+      $$('button', seletor).forEach((b, i) => b.setAttribute('aria-pressed', String(i === atual)));
+    };
+
+    if (lista.length > 1) {
+      seletor.append(...lista.map((ex, i) => {
+        const b = el('button', { type: 'button', textContent: ex.nome });
+        b.addEventListener('click', () => { atual = i; mostrar(); });
+        return b;
+      }));
+    }
+    mostrar();
+    if (temObs) {
+      const o = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        o.disconnect(); perto = true; mostrar();
+      }, { rootMargin: '300px' });
+      o.observe(bloco);
+    }
+  });
+
+  $$('[data-tipo]').forEach((a) => a.addEventListener('click', () => {
+    const r = $$('input[name="tipo_previa"]').find((i) => i.value === a.dataset.tipo);
+    if (r) r.checked = true;
+  }));
+}
+
+/* ---------- Movimento ---------- */
+function heroVideo() {
+  const v = $('.hero-video');
+  if (reduz || economia) return;
+  // só depois que a página carregou, para não atrasar a primeira tela
+  const ligar = () => {
+    v.muted = true;
+    v.addEventListener('playing', () => v.classList.add('pronto'), { once: true });
+    v.src = matchMedia('(max-width: 799px)').matches ? v.dataset.alto : v.dataset.largo;
+    if (tocador) tocador.observe(v); else v.play().catch(() => {});
+  };
+  if (document.readyState === 'complete') ligar(); else addEventListener('load', ligar, { once: true });
+}
+
+function revelar() {
+  if (reduz || !temObs) return;
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  // só esconde o que está abaixo da tela: nada pisca nem some se algo falhar
+  $$('.revelar').forEach((n) => {
+    if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('oculto'); obs.observe(n); }
+  });
+}
+
+function parallax() {
+  if (reduz) return;
+  const alvos = $$('[data-parallax]');
+  let pedido = false;
+  const mover = () => {
+    pedido = false;
+    alvos.forEach((a) => {
+      const r = a.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
+      a.style.transform = `translate3d(0, ${(-p * a.dataset.parallax).toFixed(1)}px, 0) scale(1.05)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(mover); } }, { passive: true });
+  mover();
+}
+
+function inclinacao() {
+  if (reduz || !temMouse) return;
+  $$('[data-tilt]').forEach((m) => {
+    const area = m.parentElement;
+    area.addEventListener('pointermove', (e) => {
+      const r = area.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      m.style.transform = `rotateY(${(x * 9).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`;
+    });
+    area.addEventListener('pointerleave', () => { m.style.transform = ''; });
+  });
+}
+
+function cursor() {
+  const c = $('.cursor');
+  if (reduz || !temMouse) return;
+  let x = -100; let y = -100; let cx = x; let cy = y; let rodando = false;
+  const passo = () => {
+    cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+    c.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    rodando = Math.abs(x - cx) + Math.abs(y - cy) > 0.3;
+    if (rodando) requestAnimationFrame(passo);
+  };
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    c.classList.add('ativo');
+    c.classList.toggle('sobre', !!e.target.closest('a, button, label, summary, select'));
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => c.classList.remove('ativo'));
+}
+
+function barraEBotao() {
+  const topo = $('#topo-nav');
+  const wa = $('.wa');
+  const solido = () => topo.classList.toggle('solido', scrollY > 40);
+  solido();
+  addEventListener('scroll', solido, { passive: true });
+  if (!temObs) { wa.classList.add('visivel'); return; }
+  // o botão some no topo e sobre o formulário, para não cobrir campos
   const visiveis = new Set();
   const obs = new IntersectionObserver((es) => {
     es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
-    wa.classList.toggle('is-visible', !visiveis.size);
+    wa.classList.toggle('visivel', !visiveis.size);
   });
-  obs.observe($('.hero')); obs.observe($('#previa'));
-
-  if (reduce) return;
-  const entra = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('visto'); entra.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  // só esconde o que está abaixo da tela: nada pisca nem fica invisível se algo falhar
-  $$('.reveal').forEach((n) => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('oculto'); entra.observe(n); } });
+  obs.observe($('.hero'));
+  obs.observe($('#previa'));
 }
 
 /* ---------- Formulário ---------- */
@@ -91,18 +262,9 @@ function formulario() {
   const erro = $('#form-erro');
   const botao = $('button[type="submit"]', form);
   const tel = form.elements.whatsapp;
-  tel.maxLength = 20;
-  tel.addEventListener('input', () => { tel.value = mascara(tel.value); tel.setCustomValidity(''); });
+  tel.addEventListener('input', () => { tel.value = mascara(tel.value); });
 
-  $$('[data-tipo]').forEach((a) => a.addEventListener('click', () => {
-    const r = $$('input[name="tipo_previa"]', form).find((i) => i.value === a.dataset.tipo);
-    if (r) r.checked = true;
-  }));
-
-  const falhar = (msg, campo) => {
-    erro.textContent = msg; erro.hidden = false;
-    campo?.focus();
-  };
+  const falhar = (msg, campo) => { erro.textContent = msg; erro.hidden = false; campo?.focus(); };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -111,12 +273,13 @@ function formulario() {
     for (const [nome, rotulo] of [['nome', 'seu nome completo'], ['whatsapp', 'seu WhatsApp'], ['empresa', 'o nome da empresa'], ['cidade', 'a cidade']]) {
       if (!String(d[nome] || '').trim()) return falhar(`Preencha ${rotulo}.`, form.elements[nome]);
     }
-    if (d.whatsapp.replace(/\D/g, '').length !== 11) return falhar('Confira o WhatsApp: DDD + 9 dígitos.', tel);
+    if (d.whatsapp.replace(/\D/g, '').length !== 11) return falhar('Confira o WhatsApp: DDD e 9 dígitos.', tel);
     if (d.email && !form.elements.email.checkValidity()) return falhar('Confira o e-mail.', form.elements.email);
-    if (!d.tipo_previa) return falhar('Escolha o tipo de Prévia.', form.elements.tipo_previa[0]);
+    if (!d.tipo_previa) return falhar('Escolha o formato da Prévia.', form.elements.tipo_previa[0]);
     if (!d.consentimento) return falhar('Marque a autorização de contato para enviar.', form.elements.consentimento);
 
-    botao.disabled = true; botao.textContent = 'Enviando…';
+    botao.disabled = true;
+    botao.textContent = 'Enviando…';
     try {
       const r = await fetch('/api/lead', {
         method: 'POST',
@@ -126,15 +289,17 @@ function formulario() {
       const corpo = await r.json().catch(() => ({}));
       if (!r.ok || !corpo.ok) throw new Error(corpo.erro || '');
       if (!d.website) evento('Lead');
-      const msg = `Oi! Acabei de pedir minha Prévia gratuita pelo site. Minha empresa é ${d.empresa.trim()}.`;
+      const msg = `Olá! Acabei de solicitar minha Prévia gratuita pelo site. Minha empresa é ${d.empresa.trim()}.`;
       $('#obrigado-wa').href = `https://wa.me/5551999871257?text=${encodeURIComponent(msg)}`;
       form.hidden = true;
       const ok = $('#obrigado');
-      ok.hidden = false; ok.focus({ preventScroll: true });
+      ok.hidden = false;
+      ok.focus({ preventScroll: true });
       ok.scrollIntoView({ block: 'center' });
     } catch (ex) {
-      botao.disabled = false; botao.textContent = 'Quero minha Prévia gratuita';
-      falhar(ex.message && ex.name !== 'TypeError' ? ex.message : 'Não conseguimos enviar agora. Tente de novo ou chame a gente no WhatsApp (51) 99987-1257.');
+      botao.disabled = false;
+      botao.textContent = 'Solicitar minha Prévia gratuita';
+      falhar(ex.message && ex.name !== 'TypeError' ? ex.message : 'Não foi possível enviar agora. Tente novamente ou fale conosco no WhatsApp (51) 99987-1257.');
     }
   });
 }
@@ -143,6 +308,14 @@ function formulario() {
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href^="https://wa.me/"]')) evento('Contact');
 });
-montarConteudo();
+prova();
+perguntas();
+formatos();
 formulario();
-rolagem();
+barraEBotao();
+revelar();
+contar();
+parallax();
+inclinacao();
+cursor();
+heroVideo();

@@ -54,19 +54,21 @@ O código está na branch `landing-leads`. **Só junte na `main` depois dos pass
 Copie `.env.example` para `.env`, preencha e rode `npm run dev` (http://localhost:8000).
 
 ## Página
-Frase inicial com a foto das sócias, exemplos dos 3 níveis, formulário da Prévia e rodapé.
+Hero com vídeo em letterbox, prova social, a agência, três formatos com mockups, roteiro, formulário, perguntas e cena final.
 
 | O quê | Arquivo |
 |---|---|
-| Textos, exemplos e formulário | `index.html` |
-| Sites do Nível 2 | `js/data.js` |
+| Contadores, clientes, depoimentos, perguntas e **exemplos dos formatos** | `js/conteudo.js` |
+| Textos das seções e formulário | `index.html` |
 | Opções do formulário | `index.html`, `api/lead.js` e `admin/admin.js` |
 | Status dos leads | `admin/admin.js` e o `check` em `supabase/schema.sql` |
 
-Foto: `img/equipe-bf.webp` e `img/equipe-bf-560.webp` (fundo transparente).
+Imagens: foto em `img/`, telas dos sites em `assets/mockup/`, vídeo do topo em `assets/hero-*.mp4`.
 
 ## Antes de anunciar
-- [ ] Conferir autorizações de uso de imagem (foto, exemplo do Nível 1 e vídeo do Nível 3)
+- [ ] Preencher os `XX` e `[colchetes]` de `js/conteudo.js`
+- [ ] Exemplos de clínica e de imobiliária, e o do Site Essencial
+- [ ] Conferir as autorizações de uso de imagem (foto e vídeos)
 - [ ] Completar e revisar `privacidade.html`
 
 ## Segurança e rastreamento

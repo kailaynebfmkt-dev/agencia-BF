@@ -73,6 +73,7 @@ function filtrados() {
     (!f.status || l.status === f.status) &&
     (!f.tipo || l.tipo_previa === f.tipo) &&
     (!f.invest || l.investimento === f.invest) &&
+    (!f.cidade || semAcento(l.cidade).trim() === f.cidade) &&
     (!f.de || diaLocal(l.criado_em) >= f.de) &&
     (!f.ate || diaLocal(l.criado_em) <= f.ate));
 }
@@ -89,6 +90,14 @@ function desenhar() {
     caixa(leads.filter((l) => diaLocal(l.criado_em) === hoje).length, 'Novos hoje'),
     ...Object.entries(STATUS).map(([v, [r, cor]]) => caixa(leads.filter((l) => l.status === v).length, r, cor)));
 
+  // a lista de cidades vem dos próprios leads (sem repetir por acento ou maiúscula)
+  const cidades = new Map(leads.map((l) => [semAcento(l.cidade).trim(), l.cidade.trim()]));
+  const campoCidade = $('#filtros [name="cidade"]');
+  const escolhida = campoCidade.value;
+  campoCidade.replaceChildren(el('option', { value: '', textContent: 'Todas' }),
+    ...[...cidades].sort((a, b) => a[0].localeCompare(b[0])).map(([value, textContent]) => el('option', { value, textContent })));
+  campoCidade.value = cidades.has(escolhida) ? escolhida : '';
+
   const lista = filtrados();
   $('#vazio').hidden = lista.length > 0;
   $('#linhas').replaceChildren(...lista.map((l) => {
@@ -104,7 +113,7 @@ function desenhar() {
 const COLUNAS = [
   ['Data', (l) => dataHora(l.criado_em)], ['Nome', (l) => l.nome], ['WhatsApp', (l) => telefone(l.whatsapp)], ['E-mail', (l) => l.email],
   ['Empresa', (l) => l.empresa], ['Ramo', (l) => l.ramo], ['Instagram', (l) => l.instagram], ['Cidade', (l) => l.cidade],
-  ['Já tem site', (l) => l.tem_site], ['Tipo de Prévia', (l) => l.tipo_previa], ['Fotos e vídeos', (l) => l.fotos_videos],
+  ['Já tem site', (l) => l.tem_site], ['Formato da Prévia', (l) => l.tipo_previa], ['Fotos e vídeos', (l) => l.fotos_videos],
   ['Investimento', (l) => l.investimento], ['Mensagem', (l) => l.mensagem], ['Status', (l) => rotulo(l.status)],
   ['utm_source', (l) => l.utm_source], ['utm_medium', (l) => l.utm_medium], ['utm_campaign', (l) => l.utm_campaign],
   ['utm_content', (l) => l.utm_content], ['Página de entrada', (l) => l.url_origem], ['Veio de', (l) => l.referrer],
@@ -143,7 +152,7 @@ function abrir(l) {
   const campos = [
     ['Recebido em', dataHora(l.criado_em)], ['WhatsApp', linkWa(l.whatsapp)], ['E-mail', l.email ? el('a', { href: `mailto:${l.email}`, textContent: l.email }) : '—'],
     ['Instagram', linkIg(l.instagram)], ['Cidade', l.cidade], ['Ramo', l.ramo], ['Já tem site?', l.tem_site],
-    ['Tipo de Prévia', l.tipo_previa], ['Fotos e vídeos', l.fotos_videos], ['Investimento', l.investimento], ['Mensagem', l.mensagem],
+    ['Formato da Prévia', l.tipo_previa], ['Fotos e vídeos', l.fotos_videos], ['Investimento', l.investimento], ['Mensagem', l.mensagem],
     ['Autorizou contato', l.consentimento ? 'Sim' : 'Não'], ['utm_source', l.utm_source], ['utm_medium', l.utm_medium],
     ['utm_campaign', l.utm_campaign], ['utm_content', l.utm_content], ['Página de entrada', l.url_origem], ['Veio de', l.referrer],
   ];
@@ -233,7 +242,7 @@ async function iniciar() {
   const opcoes = (nome, lista) => $(`#filtros [name="${nome}"]`).append(...lista.map(([value, textContent]) => el('option', { value, textContent })));
   const par = (l) => l.map((v) => [v, v]);
   opcoes('status', Object.entries(STATUS).map(([v, [r]]) => [v, r]));
-  opcoes('tipo', par(['Site Essencial', 'Site Cinematográfico', 'Sistema/Aplicativo', 'Não sei, quero ajuda para escolher']));
+  opcoes('tipo', par(['Site Essencial', 'Site Cinematográfico', 'Sistema Web', 'Quero ajuda para escolher']));
   opcoes('invest', par(['Até R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei']));
 
   const cfg = await fetch('/api/config').then((r) => r.json()).catch(() => ({}));

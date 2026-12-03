@@ -12,7 +12,7 @@ if (existsSync(join(raiz, '.env'))) {
     if (m) process.env[m[1]] ??= m[2].trim();
   }
 }
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
 const porta = process.env.PORT || 8000;
 
 createServer(async (req, res) => {
