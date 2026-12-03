@@ -243,7 +243,7 @@ async function iniciar() {
   const par = (l) => l.map((v) => [v, v]);
   opcoes('status', Object.entries(STATUS).map(([v, [r]]) => [v, r]));
   opcoes('tipo', par(['Site Essencial', 'Site Cinematográfico', 'Sistema Web', 'Quero ajuda para escolher']));
-  opcoes('invest', par(['Até R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei']));
+  opcoes('invest', par(['Até R$ 1.000', 'R$ 1.000 a R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei']));
 
   const cfg = await fetch('/api/config').then((r) => r.json()).catch(() => ({}));
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return avisar('Supabase não configurado: defina SUPABASE_URL e SUPABASE_ANON_KEY na Vercel.');

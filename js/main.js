@@ -52,9 +52,11 @@ function prova() {
   // a lista é duplicada para o carrossel dar a volta sem emenda
   $('#clientes').append(...clientes.map((c) => item(c, false)), ...clientes.map((c) => item(c, true)));
 
-  $('#depoimentos').append(...depoimentos.map((d) => el('figure', { className: 'revelar' },
-    el('blockquote', { textContent: `“${d.texto}”` }),
-    el('figcaption', { textContent: `${d.nome} · ${d.empresa}` }))));
+  $('#depoimentos').append(...depoimentos.map((d) => el('figure', { className: d.print ? 'revelar print' : 'revelar' },
+    d.print
+      ? el('img', { src: d.print, alt: `Depoimento: ${d.texto}`, width: d.largura, height: d.altura, loading: 'lazy', decoding: 'async' })
+      : el('blockquote', { textContent: `“${d.texto}”` }),
+    d.nome && el('figcaption', { textContent: [d.nome, d.empresa].filter(Boolean).join(' · ') }))));
 }
 
 /* contagem suave; valores com XX ficam como estão */
@@ -64,12 +66,13 @@ function contar() {
     if (!e.isIntersecting) return;
     obs.unobserve(e.target);
     const final = e.target.textContent;
-    const m = final.match(/^(\D*)(\d+)(.*)$/);
+    const m = final.match(/^(\D*)(\d[\d.]*)(.*)$/);
     if (!m) return;
     const t0 = performance.now();
     const passo = (t) => {
       const k = Math.min(1, Math.max(0, (t - t0) / 1600));
-      e.target.textContent = `${m[1]}${Math.round(m[2] * (1 - (1 - k) ** 3))}${m[3]}`;
+      const n = Math.round(Number(m[2].replace(/\./g, '')) * (1 - (1 - k) ** 3));
+      e.target.textContent = `${m[1]}${n.toLocaleString('pt-BR')}${m[3]}`;
       if (k < 1) requestAnimationFrame(passo); else e.target.textContent = final;
     };
     requestAnimationFrame(passo);
@@ -96,6 +99,24 @@ function perguntas() {
 /* ---------- Os três formatos ---------- */
 const PRIORIDADE = { clinica: 0, imobiliaria: 1 };
 
+/* grade com todos os sites cinematográficos, aberta por botão */
+function verTodos(bloco, lista) {
+  const grade = el('ul', { className: 'todos', id: 'todos-sites', hidden: true }, ...lista.map((ex) =>
+    el('li', {}, el('a', { href: ex.url, target: '_blank', rel: 'noopener' },
+      el('img', { src: ex.note, alt: '', loading: 'lazy', decoding: 'async', width: 800, height: 500 }),
+      el('b', { textContent: ex.nome }), el('span', { textContent: 'Abrir site' })))));
+  const botao = el('button', { type: 'button', className: 'btn btn-linha ver-todos', textContent: `Ver todos os ${lista.length} sites` });
+  botao.setAttribute('aria-expanded', 'false');
+  botao.setAttribute('aria-controls', 'todos-sites');
+  botao.addEventListener('click', () => {
+    grade.hidden = !grade.hidden;
+    botao.setAttribute('aria-expanded', String(!grade.hidden));
+    botao.textContent = grade.hidden ? `Ver todos os ${lista.length} sites` : 'Fechar a lista';
+  });
+  $('.formato-cena', bloco).append(botao);
+  bloco.append(grade);
+}
+
 function formatos() {
   $$('.formato').forEach((bloco) => {
     const lista = [...(exemplos[bloco.dataset.formato] || [])]
@@ -112,6 +133,8 @@ function formatos() {
       return;
     }
 
+    const legenda = el('p', { className: 'legenda' });
+    seletor.before(legenda);
     let perto = !temObs;
     let atual = 0;
     const mostrar = () => {
@@ -124,6 +147,11 @@ function formatos() {
         : el('img', { src: ex.note, alt: `Exemplo: ${ex.nome}`, loading: 'lazy', decoding: 'async' });
       if (toca) { midia.setAttribute('aria-label', `Exemplo: ${ex.nome}`); tocador?.observe(midia); }
       note.replaceChildren(midia);
+      note.classList.toggle('rolavel', !!ex.rolavel);
+      note.scrollTop = 0;
+      if (ex.rolavel) { note.tabIndex = 0; note.setAttribute('data-rolar', ''); } else note.removeAttribute('tabindex');
+      legenda.textContent = ex.legenda || '';
+      legenda.hidden = !ex.legenda;
       fone.hidden = !ex.celular;
       if (ex.celular) tela.replaceChildren(el('img', { src: ex.celular, alt: '', loading: 'lazy', decoding: 'async' }));
       abrir.hidden = !ex.url;
@@ -139,6 +167,7 @@ function formatos() {
       }));
     }
     mostrar();
+    if (bloco.dataset.formato === 'cinematografico') verTodos(bloco, lista);
     if (temObs) {
       const o = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;

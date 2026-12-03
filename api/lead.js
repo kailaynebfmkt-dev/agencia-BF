@@ -6,7 +6,7 @@ const OPCOES = {
   tem_site: ['Sim', 'Não'],
   tipo_previa: ['Site Essencial', 'Site Cinematográfico', 'Sistema Web', 'Quero ajuda para escolher'],
   fotos_videos: ['Sim', 'Não', 'Talvez'],
-  investimento: ['Até R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei'],
+  investimento: ['Até R$ 1.000', 'R$ 1.000 a R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei'],
 };
 
 const texto = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

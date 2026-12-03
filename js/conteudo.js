@@ -6,8 +6,8 @@
 
 export const contadores = [
   { numero: "+4", rotulo: "anos de mercado" },
-  { numero: "+XX", rotulo: "milhões de visualizações no orgânico" },
-  { numero: "+XX", rotulo: "marcas atendidas" },
+  { numero: "+12", rotulo: "milhões de visualizações no orgânico" },
+  { numero: "+4.000", rotulo: "clientes atendidos" },
 ];
 
 // Logo (opcional): salve em img/clientes/ e informe o caminho, ex.: logo: "img/clientes/nome.webp"
@@ -19,10 +19,17 @@ export const clientes = [
   { nome: "[Cliente 5]", logo: "" },
 ];
 
+// Prints de feedbacks reais. "texto" é o que o leitor de tela fala no lugar da imagem.
+// Para depoimento escrito, use { texto: "...", nome: "...", empresa: "..." } sem "print".
 export const depoimentos = [
-  { texto: "[Depoimento curto de um cliente]", nome: "[Nome]", empresa: "[Empresa]" },
-  { texto: "[Depoimento curto de um cliente]", nome: "[Nome]", empresa: "[Empresa]" },
-  { texto: "[Depoimento curto de um cliente]", nome: "[Nome]", empresa: "[Empresa]" },
+  { print: "img/depoimentos/1.webp", largura: 415, altura: 213, texto: "Muito profissional o serviço de vocês, parabéns" },
+  { print: "img/depoimentos/3.webp", largura: 474, altura: 220, texto: "Ameiiiii. Sério mesmo. Arrasaram" },
+  { print: "img/depoimentos/4.webp", largura: 426, altura: 144, texto: "Pessoas maravilhosas e profissionais que sabem o que fazem. Estamos muito contentes e satisfeitos" },
+  { print: "img/depoimentos/2.webp", largura: 414, altura: 209, texto: "Simm! Ficou incrível. Superou minhas expectativas" },
+  { print: "img/depoimentos/6.webp", largura: 651, altura: 171, texto: "Gurias, meu perfil está ficando lindo. Estou amando" },
+  { print: "img/depoimentos/7.webp", largura: 280, altura: 72, texto: "Amamos" },
+  { print: "img/depoimentos/5.webp", largura: 310, altura: 102, texto: "Tá lindo demais. Amei a rosa também" },
+  { print: "img/depoimentos/8.webp", largura: 396, altura: 100, texto: "A melhor dupla" },
 ];
 
 // ---------------------------------------------------------------------
@@ -41,14 +48,16 @@ const site = (id, nome, segmento, url) => ({
 
 export const exemplos = {
   essencial: [
-    // { nome: "Clínica Exemplo", segmento: "clinica", url: "https://...", note: "assets/mockup/clinica-note.webp", celular: "assets/mockup/clinica-celular.webp" },
+    // "rolavel" deixa a pessoa rolar a imagem dentro da tela do notebook
+    { nome: "Modelo de referência", segmento: "clinica", url: "assets/niveis/essencial-referencia.jpg",
+      note: "assets/niveis/essencial-referencia.jpg", celular: "", rolavel: true, legenda: "Modelo de referência · role dentro da tela" },
   ],
   cinematografico: [
     site("giltec", "Giltec Climatização", "servicos", "https://giltec.vercel.app/"),
     site("querencia", "Churrascaria Querência", "restaurante", "https://querencia-churrascaria.vercel.app/"),
+    site("johny-burger", "Johny Burger", "restaurante", "https://johny-burguer.vercel.app/"),
     site("braseiro", "Braseiro Hamburgueria", "restaurante", "https://braseiro-burguer.vercel.app/"),
     site("la-bella-donna", "La Bella Donna", "restaurante", "https://labelladonna-pizzaria.vercel.app/"),
-    site("johny-burger", "Johny Burger", "restaurante", "https://johny-burguer.vercel.app/"),
   ],
   sistema: [
     { nome: "Família Zanatta · Carta digital", segmento: "restaurante", url: "https://cartafamiliazanatta.vercel.app/",

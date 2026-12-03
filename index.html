@@ -71,6 +71,7 @@
   <section class="prova" aria-label="Números, clientes e depoimentos">
     <ul class="contadores revelar" id="contadores"></ul>
     <div class="carrossel" aria-label="Clientes"><ul id="clientes"></ul></div>
+    <h2 class="criticas-titulo revelar">O que dizem sobre nós</h2>
     <div class="criticas" id="depoimentos"></div>
   </section>
 
@@ -215,9 +216,10 @@
 
   <!-- 6. FORMULÁRIO -->
   <section class="secao previa" id="previa" aria-labelledby="t-previa">
-    <header class="cabeca estreito revelar">
-      <p class="etiqueta">Prévia gratuita</p>
-      <h2 id="t-previa">Solicite a Prévia gratuita do site da sua empresa</h2>
+    <header class="cabeca previa-cabeca estreito revelar">
+      <p class="etiqueta">Sua estreia começa aqui</p>
+      <h2 id="t-previa">Solicite a Prévia <em>gratuita</em> do site da sua empresa</h2>
+      <p>Você vê como o site vai ficar antes de pagar qualquer coisa.</p>
     </header>
     <form class="form estreito" id="form-lead" novalidate>
       <div class="campos">
@@ -232,7 +234,7 @@
       <fieldset class="grupo"><legend>Já tem site?</legend><div class="chips"><label><input type="radio" name="tem_site" value="Sim"><span>Sim</span></label><label><input type="radio" name="tem_site" value="Não"><span>Não</span></label></div></fieldset>
       <fieldset class="grupo"><legend>Formato da Prévia *</legend><div class="cartoes"><label><input type="radio" name="tipo_previa" value="Site Essencial"><span><b>Site Essencial</b>Presença profissional</span></label><label><input type="radio" name="tipo_previa" value="Site Cinematográfico"><span><b>Site Cinematográfico</b>Imagem, movimento e venda</span></label><label><input type="radio" name="tipo_previa" value="Sistema Web"><span><b>Sistema Web</b>Agenda, pedidos e painel</span></label><label><input type="radio" name="tipo_previa" value="Quero ajuda para escolher"><span><b>Quero ajuda para escolher</b>Decidimos juntos</span></label></div></fieldset>
       <fieldset class="grupo"><legend>Precisa de fotos e vídeos para o site?</legend><div class="chips"><label><input type="radio" name="fotos_videos" value="Sim"><span>Sim</span></label><label><input type="radio" name="fotos_videos" value="Não"><span>Não</span></label><label><input type="radio" name="fotos_videos" value="Talvez"><span>Talvez</span></label></div></fieldset>
-      <fieldset class="grupo"><legend>Quanto pretende investir?</legend><div class="chips"><label><input type="radio" name="investimento" value="Até R$ 2.000"><span>Até R$ 2.000</span></label><label><input type="radio" name="investimento" value="R$ 2.000 a R$ 4.000"><span>R$ 2.000 a R$ 4.000</span></label><label><input type="radio" name="investimento" value="Acima de R$ 4.000"><span>Acima de R$ 4.000</span></label><label><input type="radio" name="investimento" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
+      <fieldset class="grupo"><legend>Quanto pretende investir?</legend><div class="chips"><label><input type="radio" name="investimento" value="Até R$ 1.000"><span>Até R$ 1.000</span></label><label><input type="radio" name="investimento" value="R$ 1.000 a R$ 2.000"><span>R$ 1.000 a R$ 2.000</span></label><label><input type="radio" name="investimento" value="R$ 2.000 a R$ 4.000"><span>R$ 2.000 a R$ 4.000</span></label><label><input type="radio" name="investimento" value="Acima de R$ 4.000"><span>Acima de R$ 4.000</span></label><label><input type="radio" name="investimento" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
       <label class="campo"><textarea name="mensagem" rows="3" maxlength="2000" placeholder=" "></textarea><span>Conte um pouco sobre o seu negócio</span></label>
       <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="lgpd"><input type="checkbox" name="consentimento"><span>Autorizo a Agência BF a entrar em contato comigo sobre a Prévia.</span></label>
