@@ -4,6 +4,8 @@ Front estático (sem build), funções na Vercel (`api/`) e Supabase para banco 
 
 ## Passo a passo para publicar
 
+> **Estado atual (dez/2026):** o banco `agencia-bf-leads` (Supabase Free, São Paulo) foi criado pela Vercel (*Storage*), as variáveis `SUPABASE_*` são preenchidas pela integração, o `schema.sql` já foi rodado e o cadastro público está desligado. Falta criar o primeiro Admin (passo 3) e configurar login/e-mail (passo 2, itens 2 e 3). Os passos abaixo servem para recriar do zero.
+
 ### 1. Criar o projeto no Supabase
 1. Entre em https://supabase.com, crie uma conta e clique em **New project** (região *South America (São Paulo)*). Guarde a senha do banco.
 2. Abra **SQL Editor > New query**, cole todo o arquivo `supabase/schema.sql` e clique em **Run**.
