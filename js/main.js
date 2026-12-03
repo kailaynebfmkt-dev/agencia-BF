@@ -1,5 +1,4 @@
 import { sites } from './data.js';
-import { contadores, clientes, depoimentos, exemploEssencial, faq } from './conteudo.js';
 import { evento } from './rastreio.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -34,24 +33,6 @@ const dadosOrigem = origem();
 
 /* ---------- Conteúdo ---------- */
 function montarConteudo() {
-  $('#contadores').append(...contadores.map((c) => el('li', {}, el('b', { textContent: c.numero }), el('span', { textContent: c.rotulo }))));
-  $('#clientes').append(...clientes.map((c) => el('li', {}, c.logo
-    ? el('img', { src: c.logo, alt: c.nome, loading: 'lazy', decoding: 'async' })
-    : el('span', { textContent: c.nome }))));
-  $('#depoimentos').append(...depoimentos.map((d) => el('figure', {},
-    el('blockquote', { textContent: `“${d.texto}”` }),
-    el('figcaption', { textContent: `${d.nome} · ${d.empresa}` }))));
-  $('#faq-lista').append(...faq.map((f) => el('details', { name: 'faq' }, el('summary', { textContent: f.p }), el('p', { textContent: f.r }))));
-
-  const ex = $('#exemplo-essencial');
-  if (exemploEssencial.url) {
-    ex.append(el('a', { className: 'exemplo', href: exemploEssencial.url, ...externo },
-      exemploEssencial.imagem && el('img', { src: exemploEssencial.imagem, alt: `Site ${exemploEssencial.nome}`, loading: 'lazy' }),
-      el('span', { textContent: `Abrir ${exemploEssencial.nome}` })));
-  } else {
-    ex.append(el('div', { className: 'exemplo exemplo-vazio' }, el('span', { textContent: '[Exemplo real do Site Essencial]' })));
-  }
-
   // Nível 2: sites reais. O vídeo de prévia só carrega com mouse em cima (computador).
   const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   $('#vitrine').append(...sites.map((s) => {
@@ -70,16 +51,7 @@ function montarConteudo() {
   }));
 }
 
-/* ---------- Visual de cinema ---------- */
-function poltronas() {
-  const svg = $('.seats');
-  const seat = (x, y, s, fill, rim) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="9" y="0" width="52" height="66" rx="20" fill="${fill}"/><rect x="0" y="34" width="13" height="50" rx="6" fill="${fill}"/><rect x="57" y="34" width="13" height="50" rx="6" fill="${fill}"/><path d="M13 12Q35 -2 57 12" fill="none" stroke="${rim}" stroke-width="2" stroke-linecap="round"/></g>`;
-  let out = '';
-  for (let i = -1; i < 21; i++) out += seat(i * 74 + 10, 50, 0.78, '#1d0b27', 'rgba(146,38,169,.35)');
-  for (let i = -1; i < 17; i++) out += seat(i * 92 - 16, 88, 1, '#14081c', 'rgba(196,107,219,.5)');
-  svg.innerHTML = out;
-}
-
+/* ---------- Rolagem ---------- */
 function rolagem() {
   const nav = $('#nav');
   const wa = $('.wa-float');
@@ -172,6 +144,5 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('a[href^="https://wa.me/"]')) evento('Contact');
 });
 montarConteudo();
-poltronas();
 formulario();
 rolagem();

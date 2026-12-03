@@ -53,23 +53,21 @@ O código está na branch `landing-leads`. **Só junte na `main` depois dos pass
 ## Rodar localmente
 Copie `.env.example` para `.env`, preencha e rode `npm run dev` (http://localhost:8000).
 
-## Onde editar
+## Página
+Frase inicial com a foto das sócias, exemplos dos 3 níveis, formulário da Prévia e rodapé.
 
 | O quê | Arquivo |
 |---|---|
-| Contadores, clientes, depoimentos, FAQ, exemplo do Nível 1 | `js/conteudo.js` |
+| Textos, exemplos e formulário | `index.html` |
 | Sites do Nível 2 | `js/data.js` |
-| Textos das seções e formulário | `index.html` |
 | Opções do formulário | `index.html`, `api/lead.js` e `admin/admin.js` |
 | Status dos leads | `admin/admin.js` e o `check` em `supabase/schema.sql` |
 
-Foto das sócias: `img/equipe-bf.webp` e `img/equipe-bf-560.webp` (celular).
+Foto: `img/equipe-bf.webp` e `img/equipe-bf-560.webp` (fundo transparente).
 
 ## Antes de anunciar
-- [ ] Preencher todos os `XX` e `[colchetes]` de `js/conteudo.js` (só números e depoimentos reais)
-- [ ] Exemplo real do Nível 1 (`exemploEssencial`)
-- [ ] Conferir as autorizações de uso de imagem (fotos e vídeos)
-- [ ] Revisar `privacidade.html` e preencher os [colchetes] (é um rascunho)
+- [ ] Conferir autorizações de uso de imagem (foto, exemplo do Nível 1 e vídeo do Nível 3)
+- [ ] Completar e revisar `privacidade.html`
 
 ## Segurança e rastreamento
 - O visitante anônimo não lê nem grava direto no banco: o formulário passa por `/api/lead` (honeypot + 5 envios por hora por IP).
