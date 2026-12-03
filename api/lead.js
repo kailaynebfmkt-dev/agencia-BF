@@ -1,0 +1,81 @@
+// Recebe o formulário, valida, filtra spam e grava no Supabase.
+import { createHmac } from 'node:crypto';
+
+const OPCOES = {
+  ramo: ['Restaurante/Gastronomia', 'Saúde/Estética', 'Imobiliária', 'Comércio/Loja', 'Construção/Indústria', 'Serviços', 'Outro'],
+  tem_site: ['Sim', 'Não'],
+  tipo_previa: ['Site Essencial', 'Site Cinematográfico', 'Sistema/Aplicativo', 'Não sei, quero ajuda para escolher'],
+  fotos_videos: ['Sim', 'Não', 'Talvez'],
+  investimento: ['Até R$ 2.000', 'R$ 2.000 a R$ 4.000', 'Acima de R$ 4.000', 'Ainda não sei'],
+};
+
+const texto = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+export function validar(b) {
+  const d = {
+    nome: texto(b.nome, 120),
+    whatsapp: texto(b.whatsapp, 30).replace(/\D/g, ''),
+    email: texto(b.email, 160),
+    empresa: texto(b.empresa, 120),
+    instagram: texto(b.instagram, 120).replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9._].*$/, '').slice(0, 30),
+    cidade: texto(b.cidade, 80),
+    mensagem: texto(b.mensagem, 2000),
+    utm_source: texto(b.utm_source, 200),
+    utm_medium: texto(b.utm_medium, 200),
+    utm_campaign: texto(b.utm_campaign, 200),
+    utm_content: texto(b.utm_content, 200),
+    url_origem: texto(b.url_origem, 1000),
+    referrer: texto(b.referrer, 1000),
+  };
+  for (const [campo, lista] of Object.entries(OPCOES)) d[campo] = lista.includes(b[campo]) ? b[campo] : '';
+
+  if (!d.nome) return { erro: 'Preencha seu nome completo.' };
+  if (!/^[1-9]{2}9\d{8}$/.test(d.whatsapp)) return { erro: 'Confira o WhatsApp: DDD + 9 dígitos.' };
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { erro: 'Confira o e-mail.' };
+  if (!d.empresa) return { erro: 'Preencha o nome da empresa.' };
+  if (!d.cidade) return { erro: 'Preencha a cidade.' };
+  if (!d.tipo_previa) return { erro: 'Escolha o tipo de Prévia.' };
+  if (b.consentimento !== true) return { erro: 'Marque a autorização de contato.' };
+  return { dados: d };
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+  if (!b || typeof b !== 'object') return res.status(400).json({ ok: false, erro: 'Envio inválido.' });
+
+  // honeypot preenchido = robô: responde "ok" e não grava nada
+  if (b.website) return res.status(200).json({ ok: true });
+
+  const { dados, erro } = validar(b);
+  if (erro) return res.status(400).json({ ok: false, erro });
+
+  const url = process.env.SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const falha = () => res.status(500).json({ ok: false, erro: 'Não conseguimos enviar agora. Chame a gente no WhatsApp (51) 99987-1257.' });
+  if (!url || !chave) { console.error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY não configuradas'); return falha(); }
+
+  // o IP é guardado só como hash, para limitar envios
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+  const ipHash = createHmac('sha256', chave).update(ip).digest('hex');
+
+  const headers = { 'Content-Type': 'application/json', apikey: chave };
+  if (chave.startsWith('eyJ')) headers.Authorization = `Bearer ${chave}`; // chave no formato antigo (JWT)
+
+  try {
+    const r = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/registrar_lead`, {
+      method: 'POST', headers, body: JSON.stringify({ dados, ip: ipHash }),
+    });
+    if (!r.ok) { console.error('Supabase', r.status, await r.text()); return falha(); }
+    if ((await r.json()) === 'limite') {
+      return res.status(429).json({ ok: false, erro: 'Recebemos vários envios seguidos. Tente mais tarde ou chame no WhatsApp (51) 99987-1257.' });
+    }
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    console.error(e);
+    return falha();
+  }
+}

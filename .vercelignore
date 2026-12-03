@@ -1,0 +1,4 @@
+supabase/
+tools/
+README.md
+.env.example

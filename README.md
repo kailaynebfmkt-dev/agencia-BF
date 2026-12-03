@@ -1,66 +1,75 @@
-# Agência BF — Portfólio de sites cinematográficos
+# Agência BF — landing page da Prévia gratuita + painel de leads
 
-Site estático (HTML + CSS + JS puro) com GSAP, ScrollTrigger e Lenis (já incluídos em `js/vendor/`, sem CDN).
+Front estático (sem build), funções na Vercel (`api/`) e Supabase para banco e login.
+
+## Passo a passo para publicar
+
+### 1. Criar o projeto no Supabase
+1. Entre em https://supabase.com, crie uma conta e clique em **New project** (região *South America (São Paulo)*). Guarde a senha do banco.
+2. Abra **SQL Editor > New query**, cole todo o arquivo `supabase/schema.sql` e clique em **Run**.
+
+### 2. Configurar o login
+1. **Authentication > Sign In / Providers:** desligue **Allow new users to sign up** (não há cadastro público).
+2. **Authentication > URL Configuration:** em *Site URL* coloque `https://agenciabfsites.vercel.app` e em *Redirect URLs* adicione `https://agenciabfsites.vercel.app/admin`.
+3. **Authentication > Emails > SMTP Settings:** configure um SMTP próprio (Resend, Brevo, ou o e-mail da agência). **Sem isso os convites não chegam:** o e-mail padrão do Supabase só envia para membros do próprio projeto e tem limite muito baixo.
+
+### 3. Criar o primeiro Admin
+1. **Authentication > Users > Add user > Create new user:** e-mail, senha e marque *Auto Confirm User*.
+2. No SQL Editor, rode (trocando nome e e-mail):
+
+```sql
+insert into public.profiles (id, nome, email, papel)
+select id, 'Seu Nome', email, 'admin' from auth.users
+where email = 'seu-email@exemplo.com';
+```
+
+Os próximos usuários você convida pelo próprio painel, em **/admin > Usuários**.
+
+### 4. Variáveis na Vercel
+No projeto da Vercel: **Settings > Environment Variables** (marque *Production*).
+
+| Variável | Onde encontrar |
+|---|---|
+| `SUPABASE_URL` | Supabase > Project Settings > Data API |
+| `SUPABASE_ANON_KEY` | Supabase > Project Settings > API Keys (`anon` ou *publishable*) |
+| `SUPABASE_SERVICE_ROLE_KEY` | mesma tela (`service_role` ou *secret*). **Secreta:** não coloque em nenhum arquivo do site |
+| `SITE_URL` | `https://agenciabfsites.vercel.app` |
+| `META_PIXEL_ID` | Meta > Gerenciador de Eventos > seu Pixel |
+| `GA4_ID` | Google Analytics > Fluxo de dados (`G-...`) |
+| `GOOGLE_ADS_ID` | Google Ads > Metas > conversão > tag (`AW-...`) |
+| `GOOGLE_ADS_LEAD_LABEL` | rótulo da conversão de lead (o texto depois da `/`) |
+
+### 5. Publicar
+O código está na branch `landing-leads`. **Só junte na `main` depois dos passos 1 a 4**, senão o formulário entra no ar sem gravar. Envie a branch para o GitHub, confira o endereço de teste que a Vercel gerar e então faça o merge. Mudou uma variável? Faça um **Redeploy**.
+
+### 6. Testar
+1. Pelo celular, abra o link pelo Instagram com `?utm_source=teste&utm_campaign=teste` e envie um lead.
+2. Em `/admin`, confira o lead, a origem, mude o status, escreva uma anotação e exporte o CSV.
+3. Convide um usuário de teste com papel *Equipe* e confirme que ele não vê a aba Usuários.
+4. Confira `Lead` e `Contact` no Gerenciador de Eventos (Meta) e no Tag Assistant (Google).
 
 ## Rodar localmente
+Copie `.env.example` para `.env`, preencha e rode `npm run dev` (http://localhost:8000).
 
-O `js/main.js` usa módulos ES, então **não abre com duplo clique** (`file://`). Use um servidor local:
+## Onde editar
 
-```
-cd agencia-bf
-python -m http.server 8000
-```
+| O quê | Arquivo |
+|---|---|
+| Contadores, clientes, depoimentos, FAQ, exemplo do Nível 1 | `js/conteudo.js` |
+| Sites do Nível 2 | `js/data.js` |
+| Textos das seções e formulário | `index.html` |
+| Opções do formulário | `index.html`, `api/lead.js` e `admin/admin.js` |
+| Status dos leads | `admin/admin.js` e o `check` em `supabase/schema.sql` |
 
-Abra http://localhost:8000. Para publicar, suba a pasta inteira na Vercel, Netlify ou Hostinger (não há build).
+Foto das sócias: `img/equipe-bf.webp` e `img/equipe-bf-560.webp` (celular).
 
-## Os 3 níveis
+## Antes de anunciar
+- [ ] Preencher todos os `XX` e `[colchetes]` de `js/conteudo.js` (só números e depoimentos reais)
+- [ ] Exemplo real do Nível 1 (`exemploEssencial`)
+- [ ] Conferir as autorizações de uso de imagem (fotos e vídeos)
+- [ ] Revisar `privacidade.html` e preencher os [colchetes] (é um rascunho)
 
-A página mostra Nível 1 (Essencial, R$ 1.500), Nível 2 (Cinematográfico, R$ 3.500) e Nível 3 (Sistema Web, R$ 6.000).
-Textos, benefícios, valores e mensagens de WhatsApp de cada nível ficam no `index.html` (assim o Google lê e funciona sem JavaScript).
-Ao mudar um valor, altere também o bloco `mapa`, no começo da seção.
-
-- **Nível 1:** a prévia é a imagem `assets/niveis/essencial-referencia.jpg`.
-- **Nível 2:** sites reais em iframe; só o selecionado é carregado.
-- **Nível 3:** vídeo `assets/niveis/portal-bf.mp4` (recorte da tela, sem áudio) e capa `portal-bf-poster.webp`.
-
-## Como adicionar um novo site no Nível 2
-
-1. Salve um print do site em `assets/portfolio/nome.webp` (vira a miniatura do botão).
-2. Em `js/data.js`, acrescente um objeto na lista `sites`:
-
-```js
-{
-  nome: "Nome do Cliente",
-  tipo: "Tipo de negócio · Cidade-UF",
-  descricao: "Uma frase curta sobre o site.",
-  url: "https://link-do-site.com.br",
-  imagem: "assets/portfolio/nome-do-cliente.webp",
-  video: "assets/portfolio/nome-do-cliente.mp4"
-},
-```
-
-O `video` só é usado se o site bloquear iframe: marque `bloqueiaIframe: true` (o navegador não avisa a página sobre o bloqueio, então teste ao adicionar). `tools/gerar-previa.mjs` ajuda a gravar.
-
-## Links (WhatsApp e Instagram)
-
-Estão direto no `index.html` (assim funcionam mesmo sem JavaScript). Para trocar o número, procure por `5551999871257`.
-
-## Antes de publicar
-
-- **Imagem de compartilhamento (WhatsApp):** em `index.html`, troque `content="assets/og.jpg"` por o endereço completo, por exemplo `https://seudominio.com.br/assets/og.jpg`. O WhatsApp só lê endereço absoluto.
-- Se quiser, adicione `<link rel="canonical" href="https://seudominio.com.br/">`.
-
-## Estrutura
-
-```
-index.html
-assets/        logo (moeda), favicon, og.jpg e prints em portfolio/
-css/style.css
-js/data.js     sites do Nível 2 (edite aqui)
-js/main.js     animações e renderização
-js/vendor/     gsap, ScrollTrigger e lenis
-```
-
-## Acessibilidade e movimento
-
-Com `prefers-reduced-motion: reduce` ficam desligados: abertura, Lenis, parallax, grão animado, poeira, cursor e o início automático do vídeo do Nível 3. Só restam fades simples.
+## Segurança e rastreamento
+- O visitante anônimo não lê nem grava direto no banco: o formulário passa por `/api/lead` (honeypot + 5 envios por hora por IP).
+- Painel: RLS exige perfil em `profiles`; gerenciar usuários só por `/api/users`, que exige Admin.
+- `Lead` no envio do formulário (no Google: `generate_lead` e a conversão do Ads) e `Contact` no clique em WhatsApp.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Agência BF</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <form class="login" id="login" hidden>
+    <img src="/assets/logo-bf.webp" alt="Agência BF" width="96" height="96">
+    <h1>Painel de leads</h1>
+    <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+    <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+    <button type="submit">Entrar</button>
+    <button type="button" class="link" id="esqueci">Esqueci minha senha</button>
+  </form>
+
+  <form class="login" id="nova-senha" hidden>
+    <h1>Crie sua senha</h1>
+    <label>Nova senha (mínimo 8 caracteres)<input type="password" name="senha" autocomplete="new-password" minlength="8" required></label>
+    <button type="submit">Salvar e entrar</button>
+  </form>
+
+  <div id="painel" hidden>
+    <header class="topo">
+      <h1>Agência BF</h1>
+      <nav class="abas">
+        <button type="button" data-aba="leads" aria-pressed="true">Leads</button>
+        <button type="button" data-aba="usuarios" id="aba-usuarios" aria-pressed="false" hidden>Usuários</button>
+      </nav>
+      <span id="quem"></span>
+      <button type="button" id="sair">Sair</button>
+    </header>
+
+    <section id="sec-leads" aria-label="Leads">
+      <ul class="contadores" id="contadores"></ul>
+      <form class="filtros" id="filtros">
+        <label>Busca<input type="search" name="busca" placeholder="Nome ou empresa"></label>
+        <label>Status<select name="status"><option value="">Todos</option></select></label>
+        <label>Tipo de Prévia<select name="tipo"><option value="">Todos</option></select></label>
+        <label>Investimento<select name="invest"><option value="">Todos</option></select></label>
+        <label>De<input type="date" name="de"></label>
+        <label>Até<input type="date" name="ate"></label>
+        <button type="reset">Limpar</button>
+        <button type="button" id="atualizar">Atualizar</button>
+        <button type="button" id="exportar">Exportar CSV</button>
+      </form>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Ramo</th><th>Cidade</th><th>Tipo de Prévia</th><th>Fotos/vídeos</th><th>Investimento</th><th>WhatsApp</th><th>Instagram</th><th>Origem (UTM)</th><th>Status</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+        <p class="vazio" id="vazio" hidden>Nenhum lead encontrado.</p>
+      </div>
+    </section>
+
+    <section id="sec-usuarios" aria-label="Usuários" hidden>
+      <form class="filtros" id="convite">
+        <label>Nome<input name="nome" required maxlength="120"></label>
+        <label>E-mail<input type="email" name="email" required maxlength="160"></label>
+        <label>Papel<select name="papel"><option value="equipe">Equipe</option><option value="admin">Admin</option></select></label>
+        <button type="submit">Enviar convite</button>
+      </form>
+      <p class="dica">Admin vê tudo e gerencia usuários. Equipe vê e atualiza leads.</p>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th></th></tr></thead>
+          <tbody id="usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="detalhe">
+    <header><h2 id="d-titulo"></h2><button type="button" id="d-fechar">Fechar</button></header>
+    <p class="d-status">Status <span id="d-status"></span></p>
+    <dl id="d-dados"></dl>
+    <h3>Anotações</h3>
+    <form id="d-form">
+      <textarea name="texto" rows="3" maxlength="4000" required placeholder="Escreva uma anotação" aria-label="Nova anotação"></textarea>
+      <button type="submit">Salvar anotação</button>
+    </form>
+    <ul class="historico" id="d-notas"></ul>
+    <h3>Mudanças de status</h3>
+    <ul class="historico" id="d-historico"></ul>
+  </dialog>
+
+  <script src="/js/vendor/supabase.js"></script>
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

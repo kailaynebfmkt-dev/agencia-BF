@@ -2,23 +2,23 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agência BF | 3 níveis de site: Essencial, Cinematográfico e Sistema Web</title>
-  <meta name="description" content="Site essencial, site cinematográfico ou sistema web sob medida. Veja na prática os 3 níveis da Agência BF e agende uma conversa.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prévia gratuita do site da sua empresa | Agência BF</title>
+  <meta name="description" content="Veja o site da sua empresa pronto antes de pagar. Site estratégico, criado por uma agência de marketing completa com mais de 4 anos de mercado, em Tramandaí/RS.">
   <meta name="theme-color" content="#101014">
+  <link rel="canonical" href="https://agenciabfsites.vercel.app/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Open Graph: troque "assets/og.jpg" por o endereço completo (https://seudominio.com.br/assets/og.jpg) ao publicar -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Agência BF">
-  <meta property="og:title" content="Agência BF | Sites Cinematográficos">
-  <meta property="og:description" content="Sites cinematográficos que impressionam no primeiro segundo e transformam visita em cliente. Veja o portfólio e agende uma reunião.">
-  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:url" content="https://agenciabfsites.vercel.app/">
+  <meta property="og:title" content="Veja o site da sua empresa pronto antes de pagar">
+  <meta property="og:description" content="Prévia gratuita de um site estratégico, criado por uma agência de marketing completa.">
+  <meta property="og:image" content="https://agenciabfsites.vercel.app/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Moeda da Agência BF brilhando num telão de cinema">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,356 +26,313 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/logo-bf.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
-
-  <script>
-    // Decide a abertura antes da primeira pintura (evita "piscar"). Tem trava de segurança.
-    (function () {
-      var d = document.documentElement;
-      try {
-        var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduz && !sessionStorage.getItem('bf-intro')) {
-          d.classList.add('intro-on');
-          setTimeout(function () { d.classList.remove('intro-on'); }, 3000);
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
-<!-- Sprite de ícones (SVG, sem emoji) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-clap" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="13" width="25" height="15.5" rx="2.5"/><path d="M3.9 13l-1.1-5.6 24.6-4.6 1.1 5.6L3.9 13z"/><path d="M9.4 8.2l3.6 4.4M16.7 6.8l3.6 4.4M24 5.4l3 3.6"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#previa">Pular para o formulário</a>
 
-<!-- 5.0 Abertura -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-beam"></div>
-  <p class="intro-text">Agência BF apresenta</p>
-  <img class="intro-coin" src="assets/logo-bf.webp" alt="" width="210" height="210">
-</div>
-
-<div class="cursor" aria-hidden="true"><span class="cursor-in"><span class="cursor-txt">Ver</span></span></div>
-
-<a class="skip" href="#niveis">Pular para o portfólio</a>
-
-<!-- 5.1 Navegação -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="Agência BF, voltar ao topo">
       <img src="assets/logo-bf.webp" alt="" width="40" height="40">
       <span>Agência BF</span>
     </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#nivel-1">Nível 1</a>
-      <a href="#nivel-2">Nível 2</a>
-      <a href="#nivel-3">Nível 3</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="https://wa.me/5551999871257?text=Oii%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20falar%20sobre%20um%20site." target="_blank" rel="noopener noreferrer">Agendar reunião</a>
+    <a class="btn btn-primary btn-sm" href="#previa">Prévia gratuita</a>
   </div>
 </header>
 
 <main id="topo">
 
-  <!-- 5.2 Hero: a sala de cinema -->
+  <!-- 1. HERO -->
   <section class="hero" aria-labelledby="hero-titulo">
     <div class="hero-stage">
       <div class="beam" aria-hidden="true"><div class="beam-core"></div></div>
-      <canvas class="dust" aria-hidden="true"></canvas>
       <div class="screen">
         <div class="lb lb-top"></div>
-        <div class="screen-in">
-          <img class="screen-coin" src="assets/logo-bf.webp" alt="Moeda da Agência BF: um gato e o lema humanizando marcas" width="420" height="420" fetchpriority="high">
-        </div>
+        <img class="screen-coin" src="assets/logo-bf.webp" alt="Logo da Agência BF" width="420" height="420" fetchpriority="high">
         <div class="lb lb-bot"></div>
         <div class="screen-sheen" aria-hidden="true"></div>
       </div>
       <svg class="seats" aria-hidden="true" focusable="false" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice"></svg>
     </div>
-
     <div class="wrap hero-copy">
-      <h1 id="hero-titulo" class="h-hero">Seu negócio merece um site que parece <em>estreia de cinema.</em></h1>
-      <p class="lead hero-text">A gente cria sites com imagem, movimento e história, feitos pra impressionar no primeiro segundo e transformar visita em cliente. Role a página e compare os 3 níveis na prática.</p>
-      <div class="btns hero-btns">
-        <a class="btn btn-primary" href="#niveis">Ver os 3 níveis</a>
-        <a class="btn btn-ghost" href="https://wa.me/5551999871257?text=Oii%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sites." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+      <h1 id="hero-titulo" class="h-hero">Veja o site da sua empresa pronto <em>antes de pagar.</em></h1>
+      <p class="lead">Não é só um site bonito. É um site estratégico, criado por uma agência de marketing completa que sabe o que faz o cliente decidir.</p>
+      <a class="btn btn-primary btn-xl" href="#previa">Quero minha Prévia gratuita</a>
+      <p class="selo-hero">+4 anos de mercado · Agência de marketing completa · Tramandaí/RS</p>
+    </div>
+  </section>
+
+  <!-- 2. PROVA SOCIAL (conteúdo em js/conteudo.js) -->
+  <section class="prova" aria-label="Quem confia na Agência BF">
+    <div class="wrap">
+      <ul class="contadores" id="contadores"></ul>
+      <ul class="clientes" id="clientes"></ul>
+      <div class="depoimentos" id="depoimentos"></div>
+    </div>
+  </section>
+
+  <!-- 3. A AGÊNCIA -->
+  <section class="sec sec-equipe" id="agencia" aria-labelledby="t-agencia">
+    <div class="wrap">
+      <div class="equipe-grid">
+        <figure class="equipe-foto reveal">
+          <picture>
+            <source type="image/webp" srcset="img/equipe-bf-560.webp 560w, img/equipe-bf.webp 960w" sizes="(min-width: 900px) 36vw, 92vw">
+            <img src="img/equipe-bf.webp" alt="Karen e Kailayne, sócias da Agência BF" width="960" height="1716" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Bastidores da Agência BF</figcaption>
+        </figure>
+        <div class="equipe-texto">
+          <p class="eyebrow">Bittencourt &amp; Ferrary · Branding e Marketing</p>
+          <h2 class="h-sec" id="t-agencia">Por trás de cada site, <em>uma agência inteira.</em></h2>
+          <p class="lead">Somos a Agência BF. Há mais de 4 anos a gente cria conteúdo, estratégia e posicionamento para marcas que querem ser lembradas. Somos especialistas em tráfego orgânico: sabemos o que faz uma pessoa parar, prestar atenção e decidir. É isso que colocamos no seu site. Cada palavra, cada imagem e cada botão estão ali para convencer o seu cliente.</p>
+        </div>
+      </div>
+
+      <ul class="difs">
+        <li class="dif reveal"><svg aria-hidden="true"><use href="#i-target"/></svg><h3>Site estratégico, não só bonito</h3><p>Estrutura e textos pensados para transformar visita em contato.</p></li>
+        <li class="dif reveal"><svg aria-hidden="true"><use href="#i-pen"/></svg><h3>Palavras que convencem</h3><p>Especialistas em copy e em conteúdo que gera resultado no orgânico.</p></li>
+        <li class="dif reveal"><svg aria-hidden="true"><use href="#i-cam"/></svg><h3>Fotos e vídeos profissionais</h3><p>Não tem material bom? A gente produz as fotos e os vídeos do seu site.</p></li>
+        <li class="dif reveal"><svg aria-hidden="true"><use href="#i-star"/></svg><h3>Menos quantidade, mais qualidade</h3><p>Atendemos poucas marcas por vez, com dedicação de verdade.</p></li>
+      </ul>
+
+      <div class="exclusivo reveal">
+        <p class="exclusivo-titulo">Não atendemos o seu concorrente.</p>
+        <p>Uma marca por segmento. Quando o seu site estiver no ar, a estratégia é só sua.</p>
+      </div>
+
+      <div class="fecho reveal">
+        <p>Enquanto outros entregam um site, a gente entrega estratégia. É por isso que somos a melhor escolha para a sua marca.</p>
+        <a class="btn btn-primary" href="#previa">Quero minha Prévia gratuita</a>
       </div>
     </div>
   </section>
 
-  <!-- 5.3 Os três níveis de site -->
-  <div class="niveis" id="niveis">
+  <!-- 4. OS 3 NÍVEIS -->
+  <section class="sec" id="niveis" aria-labelledby="t-niveis">
+    <div class="wrap">
+      <header class="sec-head centro">
+        <p class="eyebrow">3 níveis de site estratégico</p>
+        <h2 class="h-sec" id="t-niveis">Do essencial <em>à superprodução</em></h2>
+        <p class="investimento">Investimento definido em reunião, com parcelamento direto com a agência.</p>
+      </header>
 
-    <header class="niveis-head wrap">
-      <p class="eyebrow">Portfólio · 3 níveis de site</p>
-      <h2 class="h-sec split">Do essencial <em>à superprodução</em></h2>
-      <p class="lead reveal">Veja na prática a diferença entre cada nível. Role a página, mexa nas prévias e descubra qual combina com a sua empresa.</p>
-      <nav class="mapa reveal" aria-label="Ir para um nível">
-        <a href="#nivel-1"><span>Nível 1</span>Essencial<b>R$ 1.500</b></a>
-        <a href="#nivel-2" class="mapa-top"><span>Nível 2</span>Cinematográfico<b>R$ 3.500</b></a>
-        <a href="#nivel-3"><span>Nível 3</span>Sistema web<b>R$ 6.000</b></a>
-      </nav>
-    </header>
-
-    <!-- NÍVEL 1 -->
-    <section class="nivel nivel-1" id="nivel-1" aria-labelledby="t-n1">
-      <div class="nivel-wrap">
-        <div class="nivel-marca">
-          <p class="nivel-num">Nível 1</p>
-          <span class="medidor" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-        </div>
-
-        <div class="nivel-grid">
-          <div class="nivel-previa">
-            <div class="browser moldura">
-              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr">www.suaempresa.com.br</span></div>
-              <div class="rolavel" data-lenis-prevent tabindex="0" role="region" aria-label="Exemplo de site estático. Role para ver a página inteira.">
-                <img src="assets/niveis/essencial-referencia.jpg" alt="Exemplo de site estático para uma clínica de harmonização facial: abertura, explicação do serviço, lista de técnicas, apresentação da profissional e chamada para avaliação." width="736" height="1596" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="previa-barra">
-              <p class="previa-dica">Modelo de referência · role dentro da tela</p>
-              <a class="btn btn-ghost btn-sm" href="assets/niveis/essencial-referencia.jpg" target="_blank" rel="noopener">Abrir exemplo completo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-
-          <div class="nivel-info">
-            <h3 class="nivel-nome" id="t-n1">Site Essencial</h3>
-            <p class="nivel-tag">Estático</p>
-            <p class="nivel-frase">Sua empresa presente no Google, com um site profissional, rápido e pronto para receber clientes.</p>
-            <ul class="beneficios">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Presença profissional na internet, que passa mais confiança ao cliente</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Melhor posicionamento no Google (estrutura otimizada para SEO, títulos, descrições e palavras-chave do seu negócio)</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Carregamento rápido, que o Google valoriza e faz o cliente não desistir</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>100% responsivo: perfeito no celular, tablet e computador</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Botão direto para WhatsApp, Instagram e localização no Google Maps</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Apresentação clara dos serviços, diferenciais e contato</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Domínio próprio (www.suaempresa.com.br) e site seguro (HTTPS)</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ideal para quem está começando ou quer sair do "só Instagram"</li>
-            </ul>
-            <div class="preco">
-              <p class="preco-valor">R$ 1.500</p>
-              <p class="preco-nota">Valor de referência. O investimento final é definido em uma reunião rápida para entender a necessidade da sua empresa. Parcelamento facilitado.</p>
-              <a class="btn btn-violet btn-cta" href="https://wa.me/5551999871257?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Site%20Essencial%20(N%C3%ADvel%201)%20e%20gostaria%20de%20agendar%20uma%20conversa." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Quero o Site Essencial</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <a class="elo" href="#nivel-2"><span class="elo-linha" aria-hidden="true"><i></i></span><span class="elo-txt">Suba para o Nível 2</span></a>
-
-    <!-- NÍVEL 2 -->
-    <section class="nivel nivel-2" id="nivel-2" aria-labelledby="t-n2">
-      <div class="nivel-wrap">
-        <div class="nivel-marca">
-          <p class="nivel-num">Nível 2</p>
-          <span class="medidor" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
-        </div>
-
-        <div class="nivel-grid">
-          <div class="nivel-previa">
-            <div class="seletor" id="seletor" role="group" aria-label="Escolha o site exibido na prévia"></div>
-
-            <div class="browser moldura">
-              <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr" id="vivo-addr">carregando</span><span class="ao-vivo">Ao vivo</span></div>
-              <div class="vivo" id="vivo">
-                <p class="vivo-carregando" aria-hidden="true">Carregando o site ao vivo…</p>
-                <button class="vivo-capa" id="vivo-capa" type="button"><span>Clique para interagir com o site</span></button>
-                <noscript><p class="vivo-noscript">Ative o JavaScript para ver os sites ao vivo.</p></noscript>
-              </div>
-            </div>
-
-            <div class="previa-barra">
-              <p class="previa-dica" id="vivo-desc" aria-live="polite"></p>
-              <div class="previa-acoes">
-                <button class="btn btn-ghost btn-sm" id="vivo-sair" type="button" hidden>Voltar a rolar a página</button>
-                <a class="btn btn-ghost btn-sm" id="vivo-abrir" href="https://giltec.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir site completo<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="nivel-info">
-            <p class="selo">Mais escolhido</p>
-            <h3 class="nivel-nome" id="t-n2">Site Cinematográfico</h3>
-            <p class="nivel-tag">Animado e moderno</p>
-            <p class="nivel-frase">Um site que prende a atenção desde o primeiro segundo e transforma visitantes em clientes.</p>
-            <p class="beneficios-titulo">Tudo do Nível 1, mais:</p>
-            <ul class="beneficios">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Experiência cinematográfica com animações, transições e efeitos que deixam sua marca memorável</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Prende a atenção do cliente por mais tempo e reduz o abandono do site</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Converte mais em vendas: a página guia o visitante até o pedido, orçamento ou WhatsApp</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pode ter vídeos, galerias de fotos, cardápio visual, depoimentos e muito mais</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Posicionamento ainda melhor no Google, com mais tempo de permanência e mais conteúdo</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Visual de marca grande, que passa valor e justifica o preço do seu produto</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Diferencia sua empresa da concorrência na hora</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Site mais completo, com várias seções pensadas para vender</li>
-            </ul>
-            <div class="preco">
-              <p class="preco-valor">R$ 3.500</p>
-              <p class="preco-nota">Valor de referência. O investimento final é definido em uma reunião rápida para entender a necessidade da sua empresa. Parcelamento facilitado.</p>
-              <a class="btn btn-primary btn-cta" href="https://wa.me/5551999871257?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Site%20Cinematogr%C3%A1fico%20(N%C3%ADvel%202)%20e%20gostaria%20de%20agendar%20uma%20conversa." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Quero o Site Cinematográfico</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <a class="elo" href="#nivel-3"><span class="elo-linha" aria-hidden="true"><i></i></span><span class="elo-txt">Suba para o Nível 3</span></a>
-
-    <!-- NÍVEL 3 -->
-    <section class="nivel nivel-3" id="nivel-3" aria-labelledby="t-n3">
-      <div class="nivel-wrap">
-        <div class="nivel-marca">
-          <p class="nivel-num">Nível 3</p>
-          <span class="medidor" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-        </div>
-
-        <div class="nivel-grid">
-          <div class="nivel-previa">
-            <div class="note moldura">
-              <div class="note-tampa">
-                <video id="video-portal" muted loop playsinline controls preload="none" poster="assets/niveis/portal-bf-poster.webp" width="928" height="600" aria-label="Gravação do Portal BF em uso, sem som">
-                  <source src="assets/niveis/portal-bf.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="note-base" aria-hidden="true"></div>
-            </div>
-            <div class="exemplo-principal">
-              <p><strong>Portal BF</strong> · sistema para agências de marketing onde os clientes aprovam conteúdos, acompanham o planejamento e se comunicam com a agência.</p>
-            </div>
-          </div>
-
-          <div class="nivel-info">
-            <h3 class="nivel-nome" id="t-n3">Sistema Web</h3>
-            <p class="nivel-tag">Aplicativo sob medida</p>
-            <p class="nivel-frase">Mais do que um site: um sistema que trabalha pela sua empresa todos os dias.</p>
-            <p class="beneficios-titulo">Tudo do Nível 2, mais:</p>
-            <ul class="beneficios">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Funcionalidades feitas sob medida para a rotina da sua empresa</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pedidos, aprovações e solicitações chegando direto para a empresa, sem intermediários e sem taxa de aplicativo</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Área de login para clientes e/ou equipe</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel administrativo para gerenciar tudo (produtos, preços, pedidos, conteúdos)</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Banco de dados próprio, com as informações organizadas e seguras</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automatiza tarefas repetitivas e economiza tempo da equipe</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Funciona no navegador do celular ou computador, sem precisar baixar nada</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Escalável: o sistema cresce junto com o seu negócio</li>
-            </ul>
-            <div class="preco">
-              <p class="preco-valor">R$ 6.000</p>
-              <p class="preco-nota">Valor de referência. O investimento final é definido em uma reunião rápida para entender a necessidade da sua empresa. Parcelamento facilitado.</p>
-              <a class="btn btn-primary btn-cta" href="https://wa.me/5551999871257?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Sistema%20Web%20(N%C3%ADvel%203)%20e%20gostaria%20de%20agendar%20uma%20conversa." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Quero um Sistema Web</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="outros">
-          <h4 class="outros-titulo">Outros sistemas que fazemos</h4>
-          <ul class="outros-grid">
-            <li class="outro reveal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21v-8c-2 0-3-1.5-3-4s1.2-6 3-6v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <h5>Cardápio digital</h5>
-              <p>O cliente vê o cardápio com fotos, monta o pedido e ele chega direto para o restaurante.</p>
-            </li>
-            <li class="outro reveal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9-8-9ZM12 13v7M8 21h8M7.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <h5>Carta de drinks digital</h5>
-              <p>O cliente escolhe os drinks pelo celular, na mesa, e o pedido vai direto para o bar.</p>
-            </li>
-            <li class="outro reveal">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8.5 15l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <h5>Sistemas sob medida</h5>
-              <p>Agendamentos, catálogos com pedido, áreas do cliente e o que sua empresa precisar.</p>
-            </li>
+      <article class="nivel" aria-labelledby="t-n1">
+        <div class="nivel-previa reveal" id="exemplo-essencial"></div>
+        <div class="nivel-info">
+          <div class="nivel-marca"><p class="nivel-num">Nível 1</p><span class="medidor" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+          <h3 class="nivel-nome" id="t-n1">Site Essencial</h3>
+          <ul class="beneficios">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Presença profissional no Google</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Carregamento rápido</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Botões para WhatsApp, Instagram e Maps</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Domínio próprio</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Textos estratégicos feitos pela nossa equipe</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Produção de fotos e vídeos disponível</li>
           </ul>
+          <a class="btn btn-primary btn-cta" href="#previa" data-tipo="Site Essencial">Quero uma Prévia deste modelo</a>
         </div>
-      </div>
-    </section>
-  </div>
+      </article>
 
-  <!-- 5.4 Do roteiro à estreia -->
+      <article class="nivel nivel-2" aria-labelledby="t-n2">
+        <div class="nivel-previa reveal">
+          <ul class="vitrine" id="vitrine" aria-label="Sites cinematográficos criados pela Agência BF"></ul>
+          <p class="previa-dica">Toque em um site para abrir. Deslize para ver os outros.</p>
+        </div>
+        <div class="nivel-info">
+          <p class="selo">Mais escolhido</p>
+          <div class="nivel-marca"><p class="nivel-num">Nível 2</p><span class="medidor" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <h3 class="nivel-nome" id="t-n2">Site Cinematográfico</h3>
+          <p class="beneficios-titulo">Tudo do Nível 1, mais:</p>
+          <ul class="beneficios">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Animações</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vídeos e galerias</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cardápio visual</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Seções de venda</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Textos estratégicos feitos pela nossa equipe</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Produção de fotos e vídeos disponível</li>
+          </ul>
+          <a class="btn btn-primary btn-cta" href="#previa" data-tipo="Site Cinematográfico">Quero uma Prévia deste modelo</a>
+        </div>
+      </article>
+
+      <article class="nivel" aria-labelledby="t-n3">
+        <div class="nivel-previa reveal">
+          <div class="note">
+            <div class="note-tampa">
+              <video muted loop playsinline controls preload="none" poster="assets/niveis/portal-bf-poster.webp" width="928" height="600" aria-label="Gravação do Portal BF em uso, sem som">
+                <source src="assets/niveis/portal-bf.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="note-base" aria-hidden="true"></div>
+          </div>
+          <p class="previa-dica">Portal BF, nosso sistema em uso. Toque para assistir.</p>
+        </div>
+        <div class="nivel-info">
+          <div class="nivel-marca"><p class="nivel-num">Nível 3</p><span class="medidor" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <h3 class="nivel-nome" id="t-n3">Sistema Web</h3>
+          <ul class="beneficios">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cardápio digital com pedidos</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Carta de drinks</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agendamentos e catálogos</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Área do cliente</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Painel administrativo</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Textos estratégicos feitos pela nossa equipe</li>
+            <li class="forte"><svg aria-hidden="true"><use href="#i-check"/></svg>Produção de fotos e vídeos disponível</li>
+          </ul>
+          <a class="btn btn-primary btn-cta" href="#previa" data-tipo="Sistema/Aplicativo">Quero uma Prévia deste modelo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. COMO FUNCIONA -->
   <section class="sec sec-atos" id="como-funciona" aria-labelledby="t-atos">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Como funciona</p>
-        <h2 class="h-sec split" id="t-atos">Do roteiro <em>à estreia</em></h2>
-        <p class="lead reveal">Você não compra no escuro: antes de fechar, mostramos uma prévia de como o seu site vai ficar.</p>
+        <h2 class="h-sec" id="t-atos">Do roteiro <em>à estreia</em></h2>
       </header>
-
-      <div class="atos-wrap">
+      <div class="atos-wrap reveal">
         <div class="reel" aria-hidden="true"><div class="reel-fill"></div></div>
         <ol class="atos">
-          <li class="ato reveal">
-            <span class="ato-label">Ato 1</span>
-            <h3>Reunião</h3>
-            <p>Conversa rápida pra entender o seu negócio, seu público e o que o site precisa resolver.</p>
-          </li>
-          <li class="ato reveal">
-            <span class="ato-label">Ato 2</span>
-            <h3>Prévia</h3>
-            <p>Você vê como o site vai ficar antes de fechar. Gostou? Aí a gente segue.</p>
-          </li>
-          <li class="ato reveal">
-            <span class="ato-label">Ato 3</span>
-            <h3>Produção</h3>
-            <p>Fotos, textos, animações e cada detalhe pensado pra prender o olhar.</p>
-          </li>
-          <li class="ato reveal">
-            <span class="ato-label">Ato 4</span>
-            <h3>Estreia</h3>
-            <p>Site no ar, com domínio próprio, pronto pra divulgar no Instagram e no Google.</p>
-          </li>
+          <li class="ato"><span class="ato-label">Ato 1</span><h3>Reunião</h3><p>Entendemos o seu negócio, o seu público e os seus objetivos.</p></li>
+          <li class="ato"><span class="ato-label">Ato 2</span><h3>Prévia gratuita</h3><p>Você vê como o site vai ficar antes de fechar.</p></li>
+          <li class="ato"><span class="ato-label">Ato 3</span><h3>Produção</h3><p>Textos estratégicos, fotos, vídeos e animações feitos pela nossa equipe.</p></li>
+          <li class="ato"><span class="ato-label">Ato 4</span><h3>Estreia</h3><p>Site no ar, com domínio próprio.</p></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 5.6 Contato -->
-  <section class="sec sec-contato" id="contato" aria-labelledby="t-contato">
-    <div class="wrap contato-grid">
-      <div class="contato-txt">
-        <h2 class="h-sec split" id="t-contato">Bora colocar a sua marca <em>no telão?</em></h2>
-        <p class="lead reveal">Chama a gente no WhatsApp pra marcar a reunião, ou vem ver os bastidores no Instagram.</p>
-        <div class="btns reveal">
-          <a class="btn btn-primary" href="https://wa.me/5551999871257?text=Oii%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sites." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp (51) 99987-1257</a>
-          <a class="btn btn-violet" href="https://www.instagram.com/agenciabfmkt/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@agenciabfmkt</a>
+  <!-- 6. FORMULÁRIO -->
+  <section class="sec sec-form" id="previa" aria-labelledby="t-form">
+    <div class="wrap estreito">
+      <header class="sec-head centro">
+        <p class="eyebrow">Sem pagar nada para ver</p>
+        <h2 class="h-sec" id="t-form">Peça a Prévia gratuita <em>do site da sua empresa</em></h2>
+      </header>
+
+      <form class="form" id="form-lead" novalidate>
+        <div class="campos">
+          <label class="campo largo"><span>Nome completo *</span><input name="nome" autocomplete="name" required maxlength="120"></label>
+          <label class="campo"><span>WhatsApp com DDD *</span><input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" required maxlength="15"></label>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="160"></label>
+          <label class="campo"><span>Nome da empresa *</span><input name="empresa" autocomplete="organization" required maxlength="120"></label>
+          <label class="campo"><span>Ramo de atuação</span>
+            <select name="ramo">
+              <option value="">Selecione</option>
+              <option>Restaurante/Gastronomia</option><option>Saúde/Estética</option><option>Imobiliária</option><option>Comércio/Loja</option><option>Construção/Indústria</option><option>Serviços</option><option>Outro</option>
+            </select>
+          </label>
+          <label class="campo"><span>Instagram da empresa (@)</span><input name="instagram" autocapitalize="none" autocorrect="off" placeholder="@suaempresa" maxlength="60"></label>
+          <label class="campo"><span>Cidade *</span><input name="cidade" autocomplete="address-level2" required maxlength="80"></label>
         </div>
+
+        <fieldset class="grupo"><legend>Já tem site?</legend>
+          <div class="chips">
+            <label><input type="radio" name="tem_site" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="tem_site" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo" id="g-tipo"><legend>Tipo de Prévia *</legend>
+          <div class="cards">
+            <label><input type="radio" name="tipo_previa" value="Site Essencial" required><span><b>Site Essencial</b>Presença profissional</span></label>
+            <label><input type="radio" name="tipo_previa" value="Site Cinematográfico"><span><b>Site Cinematográfico</b>Animado e feito para vender</span></label>
+            <label><input type="radio" name="tipo_previa" value="Sistema/Aplicativo"><span><b>Sistema/<wbr>Aplicativo</b>Pedidos, agenda, painel</span></label>
+            <label><input type="radio" name="tipo_previa" value="Não sei, quero ajuda para escolher"><span><b>Não sei</b>Quero ajuda para escolher</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo"><legend>Precisa de fotos e vídeos para o site?</legend>
+          <div class="chips">
+            <label><input type="radio" name="fotos_videos" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="fotos_videos" value="Não"><span>Não</span></label>
+            <label><input type="radio" name="fotos_videos" value="Talvez"><span>Talvez</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo"><legend>Quanto pretende investir?</legend>
+          <div class="chips">
+            <label><input type="radio" name="investimento" value="Até R$ 2.000"><span>Até R$ 2.000</span></label>
+            <label><input type="radio" name="investimento" value="R$ 2.000 a R$ 4.000"><span>R$ 2.000 a R$ 4.000</span></label>
+            <label><input type="radio" name="investimento" value="Acima de R$ 4.000"><span>Acima de R$ 4.000</span></label>
+            <label><input type="radio" name="investimento" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+
+        <label class="campo"><span>Conte um pouco sobre o que você precisa</span><textarea name="mensagem" rows="4" maxlength="2000"></textarea></label>
+
+        <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <label class="lgpd"><input type="checkbox" name="consentimento" required><span>Autorizo a Agência BF a entrar em contato comigo sobre a Prévia.</span></label>
+        <p class="form-nota">Veja como tratamos seus dados na <a href="privacidade.html" target="_blank">política de privacidade</a>.</p>
+
+        <p class="form-erro" id="form-erro" role="alert" hidden></p>
+        <button class="btn btn-primary btn-xl" type="submit">Quero minha Prévia gratuita</button>
+        <noscript><p class="form-erro">Ative o JavaScript ou chame a gente no WhatsApp (51) 99987-1257.</p></noscript>
+      </form>
+
+      <!-- 7. OBRIGADO -->
+      <div class="obrigado" id="obrigado" hidden tabindex="-1">
+        <img src="assets/logo-bf.webp" alt="" width="140" height="140">
+        <p class="obrigado-txt">Recebemos seu pedido! Em breve a gente entra em contato para marcar a reunião da sua Prévia.</p>
+        <a class="btn btn-primary" id="obrigado-wa" href="https://wa.me/5551999871257" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Falar agora no WhatsApp</a>
       </div>
-      <div class="contato-coin" aria-hidden="true">
-        <img src="assets/logo-bf.webp" alt="" width="420" height="420" loading="lazy">
-      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ (respostas em js/conteudo.js) -->
+  <section class="sec" id="faq" aria-labelledby="t-faq">
+    <div class="wrap estreito">
+      <header class="sec-head centro">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 class="h-sec" id="t-faq">Antes da <em>estreia</em></h2>
+      </header>
+      <div class="faq" id="faq-lista"></div>
+    </div>
+  </section>
+
+  <!-- 9. CTA FINAL -->
+  <section class="sec sec-final" aria-labelledby="t-final">
+    <div class="wrap final">
+      <img class="final-coin" src="assets/logo-bf.webp" alt="" width="420" height="420" loading="lazy">
+      <h2 class="h-sec" id="t-final">Bora colocar a sua marca <em>no telão?</em></h2>
+      <a class="btn btn-primary btn-xl" href="#previa">Quero minha Prévia gratuita</a>
     </div>
   </section>
 </main>
 
-<!-- 5.7 Rodapé -->
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><strong>Agência BF</strong> · Humanizando marcas.</p>
-    <nav class="foot-links" aria-label="Redes">
-      <a href="https://www.instagram.com/agenciabfmkt/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
-      <a href="https://wa.me/5551999871257?text=Oii%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sites." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <img src="assets/logo-bf.webp" alt="Agência BF" width="56" height="56" loading="lazy">
+    <p><strong>Agência BF</strong> · Humanizando marcas.</p>
+    <nav class="foot-links" aria-label="Contato">
+      <a href="https://wa.me/5551999871257?text=Oi!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20BF." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a href="https://www.instagram.com/agenciabfmkt/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@agenciabfmkt</a>
     </nav>
-    <p class="foot-copy">© 2026 Agência BF</p>
+    <p class="foot-copy">Tramandaí/RS · © 2026</p>
+    <p class="foot-copy"><a href="privacidade.html">Política de privacidade</a></p>
   </div>
 </footer>
 
-<!-- 5.8 Botão flutuante -->
-<a class="wa-float" href="https://wa.me/5551999871257?text=Oii%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sites." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Agência BF no WhatsApp">
+<a class="wa-float" href="https://wa.me/5551999871257?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20a%20Pr%C3%A9via%20gratuita." target="_blank" rel="noopener" aria-label="Falar com a Agência BF no WhatsApp">
   <svg aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/vendor/lenis.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
