@@ -36,11 +36,10 @@ No projeto da Vercel: **Settings > Environment Variables** (marque *Production*)
 | `SUPABASE_ANON_KEY` | Supabase > Project Settings > API Keys (`anon` ou *publishable*) |
 | `SUPABASE_SERVICE_ROLE_KEY` | mesma tela (`service_role` ou *secret*). **Secreta:** não coloque em nenhum arquivo do site |
 | `SITE_URL` | `https://agenciabfsites.vercel.app` |
-| `CALLMEBOT_PHONE` | número que recebe o aviso de lead, ex.: `+5551999871257` |
-| `CALLMEBOT_APIKEY` | chave que o CallMeBot envia na ativação. **Secreta** |
-| `GA4_ID` | Google Analytics > Fluxo de dados (`G-...`) |
-| `GOOGLE_ADS_ID` | Google Ads > Metas > conversão > tag (`AW-...`) |
-| `GOOGLE_ADS_LEAD_LABEL` | rótulo da conversão de lead (o texto depois da `/`) |
+| `GREENAPI_URL` | console da Green API, campo *apiUrl* da instância |
+| `GREENAPI_ID_INSTANCE` | mesmo lugar, *idInstance* |
+| `GREENAPI_TOKEN` | mesmo lugar, *apiTokenInstance*. **Secreto** |
+| `AVISO_WHATSAPP` | opcional: quem recebe o aviso de lead (padrão `5551999871257`) |
 
 ### 5. Publicar
 O código está na branch `landing-leads`. **Só junte na `main` depois dos passos 1 a 4**, senão o formulário entra no ar sem gravar. Envie a branch para o GitHub, confira o endereço de teste que a Vercel gerar e então faça o merge. Mudou uma variável? Faça um **Redeploy**.

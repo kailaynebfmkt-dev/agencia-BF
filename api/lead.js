@@ -39,9 +39,9 @@ export function validar(b) {
   return { dados: d };
 }
 
-/* ---------- Aviso no WhatsApp (CallMeBot) ---------- */
+/* ---------- Aviso no WhatsApp (Green API) ---------- */
 export function mensagemAviso(d, agora = new Date()) {
-  // uma linha só por campo, sem caracteres quebrados (que fariam o encodeURIComponent falhar)
+  // uma linha só por campo, sem caracteres quebrados (emoji cortado ao meio)
   const linha = (v, max = 120) => Array.from(String(v || '').toWellFormed().replace(/\s+/g, ' ').trim()).slice(0, max).join('') || '—';
   // 11 dígitos = DDD + número (o DDD 55 existe no RS); só não duplica se já vier com o código do país
   const fone = d.whatsapp.length > 11 && d.whatsapp.startsWith('55') ? d.whatsapp : `55${d.whatsapp}`;
@@ -77,19 +77,22 @@ export function mensagemAviso(d, agora = new Date()) {
 
 // Nunca lança erro: se o aviso falhar, o lead já está salvo e o visitante não percebe.
 async function avisarWhatsApp(d) {
-  const phone = process.env.CALLMEBOT_PHONE;
-  const apikey = process.env.CALLMEBOT_APIKEY;
-  if (!phone || !apikey) { console.warn('CallMeBot: CALLMEBOT_PHONE / CALLMEBOT_APIKEY não configuradas'); return; }
+  const { GREENAPI_URL: url, GREENAPI_ID_INSTANCE: instancia, GREENAPI_TOKEN: token } = process.env;
+  // quem recebe o aviso: só números, com o código do país
+  const destino = (process.env.AVISO_WHATSAPP || '5551999871257').replace(/\D/g, '');
+  if (!url || !instancia || !token) { console.warn('Aviso WhatsApp: GREENAPI_URL / GREENAPI_ID_INSTANCE / GREENAPI_TOKEN não configuradas'); return; }
   try {
-    const r = await fetch(
-      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(phone)}&apikey=${encodeURIComponent(apikey)}&text=${encodeURIComponent(mensagemAviso(d))}`,
-      { signal: AbortSignal.timeout(8000) },
-    );
-    const resposta = await r.text();
-    // o log não leva a URL nem a resposta: elas contêm a chave e os dados do lead
-    if (r.status !== 200 || !/queued/i.test(resposta)) console.error('CallMeBot não confirmou o envio. HTTP', r.status);
+    const r = await fetch(`${url.replace(/\/$/, '')}/waInstance${instancia}/sendMessage/${token}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chatId: `${destino}@c.us`, message: mensagemAviso(d), linkPreview: false }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const corpo = await r.json().catch(() => ({}));
+    // o log não leva a URL (tem o token) nem a mensagem (dados do lead). 466 = limite do plano
+    if (!r.ok || !corpo.idMessage) console.error('Aviso WhatsApp não foi aceito. HTTP', r.status);
   } catch (e) {
-    console.error('CallMeBot falhou:', e.name);
+    console.error('Aviso WhatsApp falhou:', e.name);
   }
 }
 
