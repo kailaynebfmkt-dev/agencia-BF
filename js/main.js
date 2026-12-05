@@ -172,8 +172,7 @@ function formatos() {
   });
 
   $$('[data-tipo]').forEach((a) => a.addEventListener('click', () => {
-    const r = $$('input[name="tipo_previa"]').find((i) => i.value === a.dataset.tipo);
-    if (r) r.checked = true;
+    $('#form-lead').elements.tipo_previa.value = a.dataset.tipo;
   }));
 }
 
@@ -284,14 +283,9 @@ function barraEBotao() {
   solido();
   addEventListener('scroll', solido, { passive: true });
   if (!temObs) { wa.classList.add('visivel'); return; }
-  // o botão some no topo e sobre o formulário, para não cobrir campos
-  const visiveis = new Set();
-  const obs = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
-    wa.classList.toggle('visivel', !visiveis.size);
-  });
-  obs.observe($('.hero'));
-  obs.observe($('#previa'));
+  // o botão do WhatsApp some enquanto os campos estão na tela, para não cobri-los
+  if (!temObs) { wa.classList.add('visivel'); return; }
+  new IntersectionObserver(([e]) => wa.classList.toggle('visivel', !e.isIntersecting)).observe($('#form-lead'));
 }
 
 /* ---------- Pixel da Meta: chegou ao formulário (uma vez) ---------- */
@@ -329,12 +323,10 @@ function formulario() {
     e.preventDefault();
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
-    for (const [nome, rotulo] of [['nome', 'seu nome completo'], ['whatsapp', 'seu WhatsApp'], ['empresa', 'o nome da empresa'], ['cidade', 'a cidade']]) {
+    for (const [nome, rotulo] of [['nome', 'seu nome'], ['whatsapp', 'seu WhatsApp'], ['empresa', 'o nome da empresa'], ['cidade', 'a cidade']]) {
       if (!String(d[nome] || '').trim()) return falhar(`Preencha ${rotulo}.`, form.elements[nome]);
     }
     if (d.whatsapp.replace(/\D/g, '').length !== 11) return falhar('Confira o WhatsApp: DDD e 9 dígitos.', tel);
-    if (d.email && !form.elements.email.checkValidity()) return falhar('Confira o e-mail.', form.elements.email);
-    if (!d.tipo_previa) return falhar('Escolha o formato da Prévia.', form.elements.tipo_previa[0]);
     if (!d.consentimento) return falhar('Marque a autorização de contato para enviar.', form.elements.consentimento);
 
     botao.disabled = true;
@@ -351,15 +343,13 @@ function formulario() {
         if (typeof fbq === 'function') {
           fbq('track', 'Lead', {
             content_name: 'Previa gratuita',
-            content_category: d.tipo_previa,
+            content_category: d.tipo_previa || 'Não escolhido',
             value: 0,
             currency: 'BRL',
           });
         }
         evento('Lead'); // Google
       }
-      const msg = `Olá! Acabei de solicitar minha Prévia gratuita pelo site. Minha empresa é ${d.empresa.trim()}.`;
-      $('#obrigado-wa').href = `https://wa.me/5551999871257?text=${encodeURIComponent(msg)}`;
       form.hidden = true;
       const ok = $('#obrigado');
       ok.hidden = false;
@@ -367,7 +357,7 @@ function formulario() {
       ok.scrollIntoView({ block: 'center' });
     } catch (ex) {
       botao.disabled = false;
-      botao.textContent = 'Solicitar minha Prévia gratuita';
+      botao.textContent = 'Quero minha Prévia gratuita';
       falhar(ex.message && ex.name !== 'TypeError' ? ex.message : 'Não foi possível enviar agora. Tente novamente ou fale conosco no WhatsApp (51) 99987-1257.');
     }
   });

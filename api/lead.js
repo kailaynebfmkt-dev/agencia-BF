@@ -29,12 +29,11 @@ export function validar(b) {
   };
   for (const [campo, lista] of Object.entries(OPCOES)) d[campo] = lista.includes(b[campo]) ? b[campo] : '';
 
-  if (!d.nome) return { erro: 'Preencha seu nome completo.' };
+  if (!d.nome) return { erro: 'Preencha seu nome.' };
   if (!/^[1-9]{2}9\d{8}$/.test(d.whatsapp)) return { erro: 'Confira o WhatsApp: DDD + 9 dígitos.' };
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { erro: 'Confira o e-mail.' };
   if (!d.empresa) return { erro: 'Preencha o nome da empresa.' };
   if (!d.cidade) return { erro: 'Preencha a cidade.' };
-  if (!d.tipo_previa) return { erro: 'Escolha o formato da Prévia.' };
   if (b.consentimento !== true) return { erro: 'Marque a autorização de contato.' };
   return { dados: d };
 }
@@ -46,33 +45,19 @@ export function mensagemAviso(d, agora = new Date()) {
   // 11 dígitos = DDD + número (o DDD 55 existe no RS); só não duplica se já vier com o código do país
   const fone = d.whatsapp.length > 11 && d.whatsapp.startsWith('55') ? d.whatsapp : `55${d.whatsapp}`;
   const quando = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }).format(agora);
-  const montar = (mensagem) => [
+  return [
     '🎬 *Novo lead da Prévia!*',
     '',
     `👤 *Nome:* ${linha(d.nome)}`,
     `🏢 *Empresa:* ${linha(d.empresa)}`,
-    `🧩 *Ramo:* ${linha(d.ramo)}`,
     `📍 *Cidade:* ${linha(d.cidade)}`,
-    `🌐 *Já tem site:* ${linha(d.tem_site)}`,
-    `🎞️ *Formato:* ${linha(d.tipo_previa)}`,
-    `📸 *Fotos/vídeos:* ${linha(d.fotos_videos)}`,
-    `💰 *Investimento:* ${linha(d.investimento)}`,
-    `📷 *Instagram:* ${linha(d.instagram)}`,
-    `💬 *Mensagem:* ${mensagem}`,
+    `📱 *WhatsApp:* ${linha(d.whatsapp)}`,
+    d.tipo_previa ? `🎞️ *Formato:* ${linha(d.tipo_previa)}` : null,
     '',
     `👉 Chamar agora: https://wa.me/${fone}`,
     `📊 Origem: ${linha(d.utm_source, 60)} / ${linha(d.utm_campaign, 100)}`,
     `🕒 ${quando}`,
-  ].join('\n');
-
-  // máximo de 1.000 caracteres: quem encolhe é o campo "Mensagem"
-  const letras = Array.from(String(d.mensagem || '').toWellFormed().trim() || '—');
-  let texto = montar(letras.join(''));
-  while (texto.length > 1000 && letras.length > 1) {
-    letras.splice(-Math.min(letras.length - 1, texto.length - 999));
-    texto = montar(`${letras.join('')}…`);
-  }
-  return texto;
+  ].filter((l) => l !== null).join('\n');
 }
 
 // Nunca lança erro: se o aviso falhar, o lead já está salvo e o visitante não percebe.

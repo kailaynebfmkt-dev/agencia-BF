@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/equipe-bf.webp" imagesrcset="img/equipe-bf-560.webp 560w, img/equipe-bf.webp 960w" imagesizes="(min-width: 900px) 40vw, 80vw" fetchpriority="high">
   <link rel="preload" as="image" href="assets/hero-alto.webp" media="(max-width: 799px)">
   <link rel="preload" as="image" href="assets/hero-largo.webp" media="(min-width: 800px)">
   <link rel="stylesheet" href="css/style.css">
@@ -83,13 +84,47 @@ src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
       <p class="etiqueta entra" style="--d:.15s">Agência BF · Sites cinematográficos</p>
       <h1 id="t-hero"><span class="palavra" style="--i:0">Veja</span> <span class="palavra" style="--i:1">o</span> <span class="palavra" style="--i:2">site</span> <span class="palavra" style="--i:3">da</span> <span class="palavra" style="--i:4">sua</span> <span class="palavra" style="--i:5">empresa</span> <span class="palavra" style="--i:6">pronto</span> <span class="palavra" style="--i:7">antes</span> <span class="palavra" style="--i:8">de</span> <span class="palavra" style="--i:9">pagar.</span></h1>
       <p class="sub entra" style="--d:.8s">Não é só um site bonito. É um site estratégico, criado por uma agência de marketing completa que sabe o que faz o cliente decidir.</p>
-      <a class="btn btn-roxo entra" style="--d:.95s" href="#previa">Quero minha Prévia gratuita</a>
+      <a class="btn btn-roxo hero-cta entra" style="--d:.95s" href="#previa">Quero minha Prévia gratuita</a>
       <p class="nota entra" style="--d:1.05s">+4 anos de mercado · Litoral Norte e Porto Alegre · Atendimento presencial e online</p>
     </div>
     </div>
   </section>
 
-  <!-- 2. A AUTORIDADE -->
+  <!-- 2. FORMULÁRIO -->
+  <section class="secao previa" id="previa" aria-labelledby="t-previa">
+    <header class="cabeca previa-cabeca estreito">
+      <p class="etiqueta">Sua estreia começa aqui</p>
+      <h2 id="t-previa">Peça sua Prévia <em>gratuita</em></h2>
+      <p>Leva 30 segundos. Sem compromisso.</p>
+    </header>
+    <form class="form estreito" id="form-lead" novalidate>
+      <div class="campos">
+        <label class="campo"><input name="nome" placeholder=" " autocomplete="name" required maxlength="120"><span>Nome *</span></label>
+        <label class="campo"><input name="whatsapp" placeholder=" " type="tel" inputmode="numeric" autocomplete="tel-national" required><span>WhatsApp com DDD *</span></label>
+        <label class="campo"><input name="empresa" placeholder=" " autocomplete="organization" required maxlength="120"><span>Nome da empresa *</span></label>
+        <label class="campo"><input name="cidade" placeholder=" " autocomplete="address-level2" required maxlength="80"><span>Cidade *</span></label>
+      </div>
+      <input type="hidden" name="tipo_previa" value="">
+      <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="lgpd"><input type="checkbox" name="consentimento"><span>Autorizo o contato da Agência BF sobre a Prévia.</span></label>
+      <p class="lgpd-nota">Veja como tratamos seus dados na <a href="privacidade.html" target="_blank">política de privacidade</a>.</p>
+      <p class="erro" id="form-erro" role="alert" hidden></p>
+      <button class="btn btn-roxo btn-largo" type="submit">Quero minha Prévia gratuita</button>
+      <p class="direto">Prefere falar direto? <a href="https://wa.me/5551999871257?text=Quero%20a%20pr%C3%A9via%20gratuita%20do%20meu%20site" target="_blank" rel="noopener">Chame no WhatsApp</a></p>
+      <noscript><p class="erro">Ative o JavaScript ou fale conosco no WhatsApp (51) 99987-1257.</p></noscript>
+    </form>
+
+    <!-- OBRIGADO -->
+    <div class="obrigado estreito" id="obrigado" hidden tabindex="-1">
+      <div class="cortina cortina-e" aria-hidden="true"></div>
+      <div class="cortina cortina-d" aria-hidden="true"></div>
+      <img src="assets/logo-bf.webp" alt="" width="96" height="96">
+      <p>Pedido recebido! Vamos te chamar no WhatsApp em breve.</p>
+      <a class="btn btn-roxo" href="https://wa.me/5551999871257?text=Quero%20a%20pr%C3%A9via%20gratuita%20do%20meu%20site" target="_blank" rel="noopener">Falar agora no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 3. A AUTORIDADE -->
   <section class="secao agencia" aria-labelledby="t-agencia">
     <div class="estreito">
       <div class="agencia-texto revelar">
@@ -106,14 +141,15 @@ src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
     </ul>
   </section>
 
-  <!-- 3. PROVA SOCIAL (js/conteudo.js) -->
+  <!-- 4. PROVA SOCIAL (js/conteudo.js) -->
   <section class="prova" aria-label="Números e depoimentos">
     <ul class="contadores revelar" id="contadores"></ul>
     <h2 class="criticas-titulo revelar">O que dizem sobre nós</h2>
     <div class="criticas" id="depoimentos"></div>
+    <p class="prova-cta revelar"><a class="btn btn-roxo" href="#previa">Quero minha Prévia gratuita</a></p>
   </section>
 
-  <!-- 4. OS TRÊS FORMATOS -->
+  <!-- 5. OS TRÊS FORMATOS -->
   <section class="secao formatos" aria-labelledby="t-formatos">
     <header class="cabeca largura revelar">
       <p class="etiqueta">Três formatos de produção</p>
@@ -206,7 +242,7 @@ src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- 5. COMO FUNCIONA -->
+  <!-- 6. COMO FUNCIONA -->
   <section class="secao roteiro" aria-labelledby="t-roteiro">
     <header class="cabeca largura revelar">
       <p class="etiqueta">Como funciona</p>
@@ -218,46 +254,6 @@ src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
           <li class="ato" style="--i:2"><p class="etiqueta">Ato 3 · Produção</p><h3>Produção</h3><p>Textos estratégicos, fotos, vídeos e animações feitos pela nossa equipe.</p></li>
           <li class="ato" style="--i:3"><p class="etiqueta">Ato 4 · Estreia</p><h3>Estreia</h3><p>Seu site no ar, com domínio próprio.</p></li>
     </ol>
-  </section>
-
-  <!-- 6. FORMULÁRIO -->
-  <section class="secao previa" id="previa" aria-labelledby="t-previa">
-    <header class="cabeca previa-cabeca estreito revelar">
-      <p class="etiqueta">Sua estreia começa aqui</p>
-      <h2 id="t-previa">Solicite a Prévia <em>gratuita</em> do site da sua empresa</h2>
-      <p>Você vê como o site vai ficar antes de pagar qualquer coisa.</p>
-    </header>
-    <form class="form estreito" id="form-lead" novalidate>
-      <div class="campos">
-        <label class="campo largo"><input name="nome" placeholder=" " autocomplete="name" required maxlength="120"><span>Nome completo *</span></label>
-        <label class="campo"><input name="whatsapp" placeholder=" " type="tel" inputmode="numeric" autocomplete="tel-national" required><span>WhatsApp com DDD *</span></label>
-        <label class="campo"><input name="email" placeholder=" " type="email" autocomplete="email" maxlength="160"><span>E-mail</span></label>
-        <label class="campo"><input name="empresa" placeholder=" " autocomplete="organization" required maxlength="120"><span>Nome da empresa *</span></label>
-        <label class="campo fixo"><select name="ramo"><option value="">Selecione</option><option>Clínica de estética</option><option>Clínica odontológica</option><option>Imobiliária</option><option>Arquitetura e interiores</option><option>Restaurante/Gastronomia</option><option>Comércio/Loja</option><option>Serviços</option><option>Outro</option></select><span>Ramo de atuação</span></label>
-        <label class="campo"><input name="instagram" placeholder=" " autocapitalize="none" autocorrect="off" maxlength="60"><span>Instagram da empresa (@)</span></label>
-        <label class="campo"><input name="cidade" placeholder=" " autocomplete="address-level2" required maxlength="80"><span>Cidade *</span></label>
-      </div>
-      <fieldset class="grupo"><legend>Já tem site?</legend><div class="chips"><label><input type="radio" name="tem_site" value="Sim"><span>Sim</span></label><label><input type="radio" name="tem_site" value="Não"><span>Não</span></label></div></fieldset>
-      <fieldset class="grupo"><legend>Formato da Prévia *</legend><div class="cartoes"><label><input type="radio" name="tipo_previa" value="Site Essencial"><span><b>Site Essencial</b>Presença profissional</span></label><label><input type="radio" name="tipo_previa" value="Site Cinematográfico"><span><b>Site Cinematográfico</b>Imagem, movimento e venda</span></label><label><input type="radio" name="tipo_previa" value="Sistema Web"><span><b>Sistema Web</b>Agenda, pedidos e painel</span></label><label><input type="radio" name="tipo_previa" value="Quero ajuda para escolher"><span><b>Quero ajuda para escolher</b>Decidimos juntos</span></label></div></fieldset>
-      <fieldset class="grupo"><legend>Precisa de fotos e vídeos para o site?</legend><div class="chips"><label><input type="radio" name="fotos_videos" value="Sim"><span>Sim</span></label><label><input type="radio" name="fotos_videos" value="Não"><span>Não</span></label><label><input type="radio" name="fotos_videos" value="Talvez"><span>Talvez</span></label></div></fieldset>
-      <fieldset class="grupo"><legend>Quanto pretende investir?</legend><div class="chips"><label><input type="radio" name="investimento" value="Até R$ 1.000"><span>Até R$ 1.000</span></label><label><input type="radio" name="investimento" value="R$ 1.000 a R$ 2.000"><span>R$ 1.000 a R$ 2.000</span></label><label><input type="radio" name="investimento" value="R$ 2.000 a R$ 4.000"><span>R$ 2.000 a R$ 4.000</span></label><label><input type="radio" name="investimento" value="Acima de R$ 4.000"><span>Acima de R$ 4.000</span></label><label><input type="radio" name="investimento" value="Ainda não sei"><span>Ainda não sei</span></label></div></fieldset>
-      <label class="campo"><textarea name="mensagem" rows="3" maxlength="2000" placeholder=" "></textarea><span>Conte um pouco sobre o seu negócio</span></label>
-      <div class="hp" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="lgpd"><input type="checkbox" name="consentimento"><span>Autorizo a Agência BF a entrar em contato comigo sobre a Prévia.</span></label>
-      <p class="lgpd-nota">Veja como tratamos seus dados na <a href="privacidade.html" target="_blank">política de privacidade</a>.</p>
-      <p class="erro" id="form-erro" role="alert" hidden></p>
-      <button class="btn btn-roxo btn-largo" type="submit">Solicitar minha Prévia gratuita</button>
-      <noscript><p class="erro">Ative o JavaScript ou fale conosco no WhatsApp (51) 99987-1257.</p></noscript>
-    </form>
-
-    <!-- 7. OBRIGADO -->
-    <div class="obrigado estreito" id="obrigado" hidden tabindex="-1">
-      <div class="cortina cortina-e" aria-hidden="true"></div>
-      <div class="cortina cortina-d" aria-hidden="true"></div>
-      <img src="assets/logo-bf.webp" alt="" width="96" height="96">
-      <p>Pedido recebido. Em breve entraremos em contato para marcar a reunião da sua Prévia.</p>
-      <a class="btn btn-roxo" id="obrigado-wa" href="https://wa.me/5551999871257" target="_blank" rel="noopener">Falar agora no WhatsApp</a>
-    </div>
   </section>
 
   <!-- 8. FAQ -->
@@ -281,14 +277,14 @@ src="https://www.facebook.com/tr?id=1217794947579156&ev=PageView&noscript=1"
   <img src="assets/logo-bf.webp" alt="Agência BF" width="64" height="64" loading="lazy">
   <p class="creditos-marca">Agência BF · Humanizando marcas.</p>
   <dl>
-    <div><dt>Contato</dt><dd><a href="https://wa.me/5551999871257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20BF." target="_blank" rel="noopener">WhatsApp (51) 99987-1257</a></dd></div>
+    <div><dt>Contato</dt><dd><a href="https://wa.me/5551999871257?text=Quero%20a%20pr%C3%A9via%20gratuita%20do%20meu%20site" target="_blank" rel="noopener">WhatsApp (51) 99987-1257</a></dd></div>
     <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/agenciabfmkt/" target="_blank" rel="noopener">@agenciabfmkt</a></dd></div>
     <div><dt>Locação</dt><dd>Litoral Norte e Porto Alegre · RS</dd></div>
   </dl>
   <p class="creditos-fim">© 2026 · <a href="privacidade.html">Política de privacidade</a></p>
 </footer>
 
-<a class="wa" href="https://wa.me/5551999871257?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20a%20Pr%C3%A9via%20gratuita." target="_blank" rel="noopener" aria-label="Falar com a Agência BF no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="wa" href="https://wa.me/5551999871257?text=Quero%20a%20pr%C3%A9via%20gratuita%20do%20meu%20site" target="_blank" rel="noopener" aria-label="Falar com a Agência BF no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script type="module" src="js/main.js"></script>
 </body>
